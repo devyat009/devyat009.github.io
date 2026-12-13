@@ -24,6 +24,7 @@ interface TimelineItem {
   active?: boolean;
   link?: string;
   linkIcon?: 'github' | 'globe';
+  theme?: 'gtavi' | 'rdr2';
 }
 
 interface HobbyPhoto {
@@ -175,6 +176,7 @@ export class AboutComponent implements AfterViewInit, OnInit {
       description: 'ABOUT_TIMELINE_07_DESCRIPTION',
       footer: 'ABOUT_TIMELINE_07_FOOTER',
       type: 'personal',
+      theme: 'rdr2',
       link: 'https://devyat009.github.io/rdr2-map-site/',
       linkIcon: 'globe',
       images: [
@@ -214,6 +216,26 @@ export class AboutComponent implements AfterViewInit, OnInit {
           alt: 'CompressIt - Edição, Timeline Interativa e Compressão',
           type: 'desktop',
           caption: 'ABOUT_TIMELINE_08_IMG2_CAPTION'
+        }
+      ]
+    },
+    {
+      date: 'ABOUT_TIMELINE_09_DATE',
+      tag: 'ABOUT_TIMELINE_09_TAG',
+      title: 'ABOUT_TIMELINE_09_TITLE',
+      subtitle: 'ABOUT_TIMELINE_09_SUBTITLE',
+      description: 'ABOUT_TIMELINE_09_DESCRIPTION',
+      footer: 'ABOUT_TIMELINE_09_FOOTER',
+      type: 'personal',
+      theme: 'gtavi',
+      link: 'https://devyat009.github.io/gtavi-interactive-map/',
+      linkIcon: 'globe',
+      images: [
+        {
+          src: 'assets/img/projects/personal/gtavi-map.png',
+          alt: 'GTA VI Interactive Map - 3D Vice City & Map Filters',
+          type: 'desktop',
+          caption: 'ABOUT_TIMELINE_09_IMG1_CAPTION'
         }
       ]
     }

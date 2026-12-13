@@ -488,6 +488,48 @@
     letter-spacing: 0.4px;
     color: var(--tl-card-foot);
   }
+
+  &.gtavi-theme {
+    --tl-card-bg: linear-gradient(135deg, rgba(20, 24, 32, 0.95) 0%, rgba(28, 35, 48, 0.92) 55%, rgba(16, 19, 25, 0.96) 100%);
+    --tl-card-border: rgba(125, 211, 252, 0.28);
+    --tl-card-border-hover: #7dd3fc;
+    --tl-card-title: #f3f5f8;
+    --tl-card-sub: #7dd3fc;
+    --tl-card-desc: #cbd5e1;
+    --tl-card-foot: #94a3b8;
+    --tl-card-shadow: 0 16px 36px -10px rgba(10, 14, 22, 0.85), 0 0 24px rgba(56, 189, 248, 0.1);
+    --tl-tag-bg: rgba(56, 189, 248, 0.14);
+    --tl-tag-color: #7dd3fc;
+    --tl-tag-border: rgba(125, 211, 252, 0.35);
+    --tl-date-bg: rgba(255, 255, 255, 0.06);
+    --tl-date-border: rgba(255, 255, 255, 0.16);
+    --tl-date-color: #f3f5f8;
+    --tl-link-bg: rgba(20, 24, 32, 0.9);
+    --tl-link-border: rgba(125, 211, 252, 0.4);
+    --tl-link-color: #f3f5f8;
+  }
+
+  &.rdr2-theme {
+    --tl-card-bg: linear-gradient(135deg, rgba(217, 203, 166, 0.96) 0%, rgba(181, 158, 108, 0.94) 100%);
+    --tl-card-border: rgba(105, 17, 8, 0.45);
+    --tl-card-border-hover: #691108;
+    --tl-card-title: #141414;
+    --tl-card-sub: #691108;
+    --tl-card-desc: #1f1b16;
+    --tl-card-foot: #4a3d2a;
+    --tl-card-shadow: 0 16px 36px -10px rgba(20, 20, 20, 0.55), 0 0 22px rgba(181, 158, 108, 0.16);
+    --tl-tag-bg: rgba(105, 17, 8, 0.12);
+    --tl-tag-color: #691108;
+    --tl-tag-border: rgba(105, 17, 8, 0.35);
+    --tl-date-bg: rgba(20, 20, 20, 0.08);
+    --tl-date-border: rgba(20, 20, 20, 0.22);
+    --tl-date-color: #141414;
+    --tl-media-bg: rgba(20, 20, 20, 0.08);
+    --tl-media-border: rgba(105, 17, 8, 0.25);
+    --tl-link-bg: #691108;
+    --tl-link-border: #691108;
+    --tl-link-color: #f5ebd6;
+  }
 }
 
 /* Hobbies block */

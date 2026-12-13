@@ -69,6 +69,13 @@
   "ABOUT_TIMELINE_08_FOOTER": "“Native performance, media craft, and modern UI in C#...”",
   "ABOUT_TIMELINE_08_IMG1_CAPTION": "Startup screen, automatic GPU encoder detection, and first-run FFmpeg setup",
   "ABOUT_TIMELINE_08_IMG2_CAPTION": "Interactive zoomable timeline, cut handles, and compression options drawer",
+  "ABOUT_TIMELINE_09_DATE": "Dec 2026",
+  "ABOUT_TIMELINE_09_TAG": "3D Web App & MapLibre",
+  "ABOUT_TIMELINE_09_TITLE": "GTA VI Interactive Map",
+  "ABOUT_TIMELINE_09_SUBTITLE": "100% offline interactive map with Angular 22, MapLibre GL, PMTiles v3, Three.js 3D & .NET 10 Tray",
+  "ABOUT_TIMELINE_09_DESCRIPTION": "Development of a 100% free and offline interactive map for Grand Theft Auto VI built with Angular 22, Tailwind CSS v4, MapLibre GL JS, PMTiles v3, and Three.js with MeshoptDecoder for native 3D terrain and building rendering. Unlike many projects that require a premium account to unlock advanced features, everything is available for free: Day/Night modes, 52+ datasets, 240+ wildlife species with heatmaps, 116 blip icons, automatic marker separation (spiderfy), a client-side PS5 and Xbox save editor & binary parser (SARC0000–SARC0014) with visual diffing, custom pins, distance measurement tools, unlimited multi-profile tracking, and a standalone C#/.NET 10 Windows System Tray host with automatic saves and backups.",
+  "ABOUT_TIMELINE_09_FOOTER": "“Vice City in 3D, offline, and crafted with precision...”",
+  "ABOUT_TIMELINE_09_IMG1_CAPTION": "3D Vice City map view with filter sidebar, navigation bar, and camera controls",
   "ABOUT_LEARNING_JOURNEY_SUBTITLE": "A retrospective of my personal projects and hands-on studies. Each milestone reflects exploring new technologies, building solutions through personal initiative, and the ongoing pursuit of technical craft.",
   "BUTTON_VISIT": "View on GitHub",
   "BUTTON_VISIT_SITE": "Visit site"
