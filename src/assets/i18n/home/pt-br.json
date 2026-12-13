@@ -16,7 +16,7 @@
   "LATEST_PROJECTS": "Últimos",
   "LATEST_PROJECTS_SUBTITLE": "projetos",
   "PROJECTS_GTAVIMAP_TITLE": "GTA VI Interactive Map",
-  "PROJECTS_GTAVIMAP_DESCRIPTION": "Mapa interativo gratuito e 100% offline de GTA VI desenvolvido em Angular 22, MapLibre GL, PMTiles v3, Three.js 3D e host Windows System Tray em C#/.NET 10. Diferente de muitos mapas que exigem conta premium, todos os recursos — modos Dia/Noite e 3D, parser de save PS5 (SARC), 52+ datasets, 240+ espécies de fauna e rastreamento multi-perfil — são totalmente gratuitos.",
+  "PROJECTS_GTAVIMAP_DESCRIPTION": "Mapa interativo gratuito e 100% offline de GTA VI desenvolvido em Angular 22, MapLibre GL, PMTiles v3, Three.js 3D e host Windows System Tray em C#/.NET 10. Diferente de muitos mapas que exigem conta premium, todos os recursos — modos Dia/Noite e 3D, editor de save de PS5 e Xbox (SARC), 52+ datasets, 240+ espécies de fauna e rastreamento multi-perfil — são totalmente gratuitos.",
   "PROJECTS_GTAVIMAP_ENTERPRISE": "Projeto Pessoal",
   "PROJECTS_COMPRESSIT_TITLE": "CompressIt",
   "PROJECTS_COMPRESSIT_DESCRIPTION": "Editor e compressor de vídeos moderno para Windows desenvolvido em C# e .NET 10 com WPF-UI, LibVLC e FFmpeg. Conta com aceleração por GPU (NVENC, AMF e QuickSync), timeline interativa com cortes precisos e zoom, configuração automática do FFmpeg, comparação de tamanho e atualizador automático integrado.",
