@@ -177,13 +177,13 @@
         color: var(--proj-card-desc);
         font-size: 0.84rem;
         line-height: 1.5;
-        margin: 6px 0 auto;
+        margin: 6px 0 0;
         display: -webkit-box;
-        -webkit-line-clamp: 4;
+        -webkit-line-clamp: 6;
         -webkit-box-orient: vertical;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-height: 82px;
+        max-height: 126px;
         transition: max-height 0.25s ease;
         overscroll-behavior: contain;
 
@@ -208,7 +208,7 @@
       -webkit-line-clamp: unset;
       display: block;
       overflow-y: auto;
-      max-height: 105px;
+      max-height: 135px;
       scrollbar-width: thin;
       scrollbar-color: var(--proj-scroll-thumb) transparent;
       padding-right: 4px;
@@ -219,7 +219,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 8px;
+      margin-top: auto;
       padding-top: 8px;
       border-top: 1px solid var(--proj-card-border, rgba(255, 255, 255, 0.06));
 
