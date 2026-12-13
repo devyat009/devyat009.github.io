@@ -48,7 +48,7 @@
               [class.visible]="item.active"
               [attr.data-date]="item.date"
               #sectionsRef>
-              <div class="section-inner" [ngClass]="item.type">
+              <div class="section-inner" [ngClass]="[item.type, item.theme ? item.theme + '-theme' : '']">
                 <header class="section-header mb-6">
                   <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
                     <div class="flex items-center gap-2.5 flex-wrap">

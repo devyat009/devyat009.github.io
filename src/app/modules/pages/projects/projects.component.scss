@@ -246,5 +246,43 @@
         }
       }
     }
+
+    // GTA VI Bluish-Gray Map Theme
+    &.gtavi-theme {
+      --proj-card-bg: linear-gradient(135deg, rgba(20, 24, 32, 0.96) 0%, rgba(28, 35, 48, 0.94) 60%, rgba(16, 19, 25, 0.98) 100%);
+      --proj-card-border: rgba(125, 211, 252, 0.28);
+      --proj-card-border-hover: #7dd3fc;
+      --proj-card-shadow: 0 12px 32px -8px rgba(10, 14, 22, 0.85), 0 0 20px rgba(56, 189, 248, 0.1);
+      --proj-card-shadow-hover: 0 18px 44px -8px rgba(56, 189, 248, 0.25), 0 0 0 1px rgba(125, 211, 252, 0.32);
+      --proj-card-category: #7dd3fc;
+      --proj-card-desc: #cbd5e1;
+      --proj-pill-bg: rgba(56, 189, 248, 0.1);
+      --proj-pill-border: rgba(125, 211, 252, 0.28);
+      --proj-pill-text: #f3f5f8;
+      --proj-pill-bg-hover: rgba(56, 189, 248, 0.24);
+      --proj-pill-border-hover: #7dd3fc;
+      --proj-pill-text-hover: #ffffff;
+      --proj-scroll-thumb: rgba(125, 211, 252, 0.4);
+      --proj-scroll-thumb-hover: #38bdf8;
+    }
+
+    // RDR2 Parchment & Crimson Theme
+    &.rdr2-theme {
+      --proj-card-bg: linear-gradient(135deg, rgba(217, 203, 166, 0.96) 0%, rgba(181, 158, 108, 0.95) 100%);
+      --proj-card-border: rgba(105, 17, 8, 0.45);
+      --proj-card-border-hover: #691108;
+      --proj-card-shadow: 0 12px 32px -8px rgba(20, 20, 20, 0.6), 0 0 18px rgba(181, 158, 108, 0.16);
+      --proj-card-shadow-hover: 0 18px 44px -8px rgba(105, 17, 8, 0.38), 0 0 0 1px rgba(105, 17, 8, 0.45);
+      --proj-card-category: #691108;
+      --proj-card-desc: #141414;
+      --proj-pill-bg: rgba(20, 20, 20, 0.08);
+      --proj-pill-border: rgba(105, 17, 8, 0.35);
+      --proj-pill-text: #141414;
+      --proj-pill-bg-hover: #691108;
+      --proj-pill-border-hover: #691108;
+      --proj-pill-text-hover: #f5ebd6;
+      --proj-scroll-thumb: rgba(105, 17, 8, 0.55);
+      --proj-scroll-thumb-hover: #691108;
+    }
   }
 }
