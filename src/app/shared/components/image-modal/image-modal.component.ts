@@ -26,6 +26,8 @@ import { ImageModalData, ImageModalService } from '../../services/image-modal.se
 export class ImageModalComponent implements OnInit, OnDestroy {
   @ViewChild('viewportRef') viewportRef?: ElementRef<HTMLDivElement>;
   @ViewChild('imageRef') imageRef?: ElementRef<HTMLImageElement>;
+  @ViewChild('dialogRef') dialogRef?: ElementRef<HTMLDivElement>;
+  private previouslyFocusedElement: HTMLElement | null = null;
 
   isOpen = false;
   imageLoaded = false;
@@ -65,11 +67,19 @@ export class ImageModalComponent implements OnInit, OnDestroy {
       this.imageModalService.isOpen$.subscribe(open => {
         this.isOpen = open;
         if (open) {
+          if (isPlatformBrowser(this.platformId)) {
+            this.previouslyFocusedElement = document.activeElement as HTMLElement | null;
+            setTimeout(() => this.dialogRef?.nativeElement.focus(), 0);
+          }
           this.resetTransform();
           this.lockBodyScroll(true);
         } else {
           this.lockBodyScroll(false);
           this.currentData = null;
+          if (isPlatformBrowser(this.platformId)) {
+            this.previouslyFocusedElement?.focus?.();
+            this.previouslyFocusedElement = null;
+          }
         }
         this.cdr.markForCheck();
       })

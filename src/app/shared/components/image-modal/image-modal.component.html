@@ -1,9 +1,12 @@
 @if (isOpen) {
   <div
+    #dialogRef
+    tabindex="-1"
     class="image-modal-backdrop"
     (click)="onBackdropClick($event)"
     role="dialog"
-    aria-modal="true">
+    aria-modal="true"
+    [attr.aria-label]="localizedTitle || 'Image preview'">
     <!-- Header Bar -->
     <header class="modal-header">
       <div class="modal-info">

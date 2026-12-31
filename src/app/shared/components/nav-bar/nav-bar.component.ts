@@ -83,4 +83,10 @@ export class NavBarComponent {
       this.showHolidayMenu = false;
     }
   }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey() {
+    this.showMobileMenu = false;
+    this.showHolidayMenu = false;
+  }
 }

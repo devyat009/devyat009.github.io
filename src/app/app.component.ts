@@ -7,6 +7,7 @@ import { SharedTranslationService } from './core/translation/shared-translation-
 import { AppLoadingComponent } from './shared/components/app-loading/app-loading.component';
 import { ImageModalComponent } from './shared/components/image-modal/image-modal.component';
 import { StarsComponent } from './shared/components/stars/stars.component';
+import { SeoService } from './shared/services/seo.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 
@@ -35,6 +36,7 @@ export class AppComponent implements OnDestroy {
     private themeService: ThemeService,
     private storageService: StorageService,
     private translationService: SharedTranslationService,
+    private seoService: SeoService,
     private router: Router,
     @Inject(PLATFORM_ID) private platformId: object,
   ) {
@@ -54,6 +56,7 @@ export class AppComponent implements OnDestroy {
 
   ngOnInit() {
     this.themeService.initializeTheme();
+    this.seoService.init();
     if (isPlatformBrowser(this.platformId)) {
       const redirect = sessionStorage.getItem('redirect');
       if (redirect) {
