@@ -23,5 +23,11 @@
   "FORM_MESSAGE_LABEL": "Mensagem",
   "FORM_MESSAGE_PLACEHOLDER": "Qual é a sua mensagem?",
   "FORM_SUBMIT_BUTTON": "Enviar Mensagem",
-  "FORM_SUCCESS_MESSAGE": "Obrigado! Sua mensagem foi enviada com sucesso."
+  "FORM_SENDING": "Abrindo e-mail...",
+  "FORM_SUCCESS_MESSAGE": "Obrigado! Sua mensagem foi preparada.",
+  "FORM_RESET_ACTION": "Enviar outra",
+  "FORM_ERR_NAME": "Informe seu nome (mínimo de 2 caracteres).",
+  "FORM_ERR_EMAIL": "Informe um endereço de e-mail válido.",
+  "FORM_ERR_MESSAGE": "Escreva uma mensagem (mínimo de 10 caracteres).",
+  "FORM_ERR_SUMMARY": "Corrija os campos destacados."
 }
