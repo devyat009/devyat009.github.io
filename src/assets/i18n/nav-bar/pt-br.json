@@ -5,5 +5,15 @@
   "CONTACT": "Contato",
 
   "THEME_LIGHT": "Tema Claro",
-  "THEME_DARK": "Tema Escuro"
+  "THEME_DARK": "Tema Escuro",
+
+  "HOLIDAY_PREVIEW": "Tema Sazonal (Local)",
+  "HOLIDAY_AUTO": "Automático (Data)",
+  "HOLIDAY_NONE": "Nenhum (Padrão)",
+  "HOLIDAY_NEW_YEAR": "Ano Novo",
+  "HOLIDAY_CARNIVAL": "Carnaval",
+  "HOLIDAY_EASTER": "Páscoa",
+  "HOLIDAY_FESTA_JUNINA": "Festa Junina",
+  "HOLIDAY_HALLOWEEN": "Halloween",
+  "HOLIDAY_CHRISTMAS": "Natal"
 }
