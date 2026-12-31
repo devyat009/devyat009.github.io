@@ -11,6 +11,7 @@ interface ConfettiPiece {
   rotSpeed: number;
   color: string;
   alpha: number;
+  decay: number;
 }
 
 const CARNIVAL_COLORS = ['#ff006e', '#ffbe0b', '#3a86ff', '#06d6a0', '#8338ec'];
@@ -37,22 +38,51 @@ export class CarnivalConfettiRenderer implements HolidayParticleRenderer {
         rotSpeed: (Math.random() * 0.06 - 0.03) * scale,
         color: CARNIVAL_COLORS[Math.floor(Math.random() * CARNIVAL_COLORS.length)],
         alpha: Math.random() * 0.4 + 0.45,
+        decay: 0,
       });
     }
   }
 
-  render({ ctx, width, height }: ParticleRenderContext): void {
-    for (const p of this.pieces) {
+  render({ ctx, width, height, mouse, prefersReducedMotion }: ParticleRenderContext): void {
+    if (mouse.alpha > 0.05 && !prefersReducedMotion) {
+      const moveDist = Math.hypot(mouse.targetX - mouse.x, mouse.targetY - mouse.y);
+      if (moveDist > 2 && this.pieces.length < 130 && Math.random() < 0.45) {
+        this.pieces.push({
+          x: mouse.x + (Math.random() - 0.5) * 14,
+          y: mouse.y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: Math.random() * 0.6 + 0.3,
+          w: Math.random() * 4 + 3,
+          h: Math.random() * 2.5 + 1.5,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: Math.random() * 0.08 - 0.04,
+          color: CARNIVAL_COLORS[Math.floor(Math.random() * CARNIVAL_COLORS.length)],
+          alpha: 0.75,
+          decay: 0.014,
+        });
+      }
+    }
+
+    for (let i = this.pieces.length - 1; i >= 0; i--) {
+      const p = this.pieces[i];
       p.x += p.vx;
       p.y += p.vy;
       p.rotation += p.rotSpeed;
 
-      if (p.y > height + 10) {
-        p.y = -10;
-        p.x = Math.random() * width;
+      if (p.decay > 0) {
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          this.pieces.splice(i, 1);
+          continue;
+        }
+      } else {
+        if (p.y > height + 10) {
+          p.y = -10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        else if (p.x > width + 10) p.x = -10;
       }
-      if (p.x < -10) p.x = width + 10;
-      else if (p.x > width + 10) p.x = -10;
 
       ctx.save();
       ctx.translate(p.x, p.y);

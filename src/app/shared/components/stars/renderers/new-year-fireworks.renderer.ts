@@ -8,10 +8,11 @@ interface Spark {
   radius: number;
   alpha: number;
   decay: number;
-  color: string;
+  colorIndex: number;
 }
 
-const GOLD_PALETTE = ['255, 215, 102', '255, 236, 179', '226, 232, 240', '253, 186, 116'];
+const GOLD_PALETTE_DARK = ['255, 215, 102', '255, 236, 179', '226, 232, 240', '253, 186, 116'];
+const GOLD_PALETTE_LIGHT = ['180, 83, 9', '217, 119, 6', '146, 64, 14', '71, 85, 105'];
 
 export class NewYearFireworksRenderer implements HolidayParticleRenderer {
   private sparks: Spark[] = [];
@@ -36,14 +37,14 @@ export class NewYearFireworksRenderer implements HolidayParticleRenderer {
       radius: Math.random() * 1.8 + 0.8,
       alpha: Math.random() * 0.55 + 0.3,
       decay: 0,
-      color: GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)],
+      colorIndex: Math.floor(Math.random() * GOLD_PALETTE_DARK.length),
     };
   }
 
   private spawnBurst(width: number, height: number): void {
     const cx = width * (0.15 + Math.random() * 0.7);
     const cy = height * (0.15 + Math.random() * 0.45);
-    const color = GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)];
+    const colorIndex = Math.floor(Math.random() * GOLD_PALETTE_DARK.length);
     const count = 20;
 
     for (let i = 0; i < count; i++) {
@@ -57,15 +58,34 @@ export class NewYearFireworksRenderer implements HolidayParticleRenderer {
         radius: Math.random() * 1.8 + 1,
         alpha: 0.9,
         decay: 0.015 + Math.random() * 0.01,
-        color,
+        colorIndex,
       });
     }
   }
 
-  render({ ctx, width, height, prefersReducedMotion }: ParticleRenderContext): void {
+  render({ ctx, width, height, isDark, mouse, prefersReducedMotion }: ParticleRenderContext): void {
+    const palette = isDark ? GOLD_PALETTE_DARK : GOLD_PALETTE_LIGHT;
+
+    // Gentle trailing golden sparks on mouse move (matching Carnival's subtle trail)
+    if (mouse.alpha > 0.05 && !prefersReducedMotion) {
+      const moveDist = Math.hypot(mouse.targetX - mouse.x, mouse.targetY - mouse.y);
+      if (moveDist > 2 && this.sparks.length < 130 && Math.random() < 0.45) {
+        this.sparks.push({
+          x: mouse.x + (Math.random() - 0.5) * 14,
+          y: mouse.y + (Math.random() - 0.5) * 14,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: Math.random() * 0.45 + 0.15,
+          radius: Math.random() * 1.4 + 0.8,
+          alpha: 0.75,
+          decay: 0.016,
+          colorIndex: Math.floor(Math.random() * palette.length),
+        });
+      }
+    }
+
     if (!prefersReducedMotion) {
       this.burstTimer++;
-      if (this.burstTimer > 110) {
+      if (this.burstTimer > 150) {
         this.burstTimer = 0;
         this.spawnBurst(width, height);
       }
@@ -89,9 +109,12 @@ export class NewYearFireworksRenderer implements HolidayParticleRenderer {
         else if (s.x > width + 8) s.x = -8;
       }
 
+      const rgb = palette[s.colorIndex % palette.length];
+      const alpha = isDark ? s.alpha : Math.min(0.95, s.alpha + 0.2);
+
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${s.color}, ${s.alpha})`;
+      ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
       ctx.fill();
     }
   }

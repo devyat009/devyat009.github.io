@@ -110,6 +110,21 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
           <rect x="78" y="86" width="24" height="14" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5" />
         </svg>
       }
+      @case ('birthday') {
+        <!-- Floating Birthday Balloons Bunch -->
+        <svg viewBox="0 0 180 120" width="170" height="114" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Strings -->
+          <path d="M68 62 Q78 86 90 108 M90 56 Q90 82 90 108 M112 64 Q102 86 90 108" stroke="#cbd5e1" stroke-width="1.4" fill="none" />
+          <!-- Balloons -->
+          <ellipse cx="66" cy="42" rx="16" ry="20" fill="#ec4899" />
+          <ellipse cx="114" cy="44" rx="16" ry="20" fill="#38bdf8" />
+          <ellipse cx="90" cy="34" rx="18" ry="23" fill="#fbbf24" />
+          <!-- Highlights -->
+          <ellipse cx="60" cy="34" rx="3" ry="6" transform="rotate(-15 60 34)" fill="rgba(255,255,255,0.45)" />
+          <ellipse cx="83" cy="25" rx="3.5" ry="7" transform="rotate(-15 83 25)" fill="rgba(255,255,255,0.45)" />
+          <ellipse cx="108" cy="36" rx="3" ry="6" transform="rotate(-15 108 36)" fill="rgba(255,255,255,0.45)" />
+        </svg>
+      }
       @case ('festa-junina') {
         <!-- Balão Junino (São João Hot Air Balloon) -->
         <svg viewBox="0 0 180 120" width="170" height="114" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

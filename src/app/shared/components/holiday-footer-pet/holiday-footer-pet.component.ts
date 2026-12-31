@@ -7,6 +7,27 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @switch (activeHoliday()) {
+      @case ('birthday') {
+        <!-- Birthday Cake sitting on the footer -->
+        <svg class="footer-pet footer-pet--cake" viewBox="0 0 96 92" aria-hidden="true">
+          <!-- Plate -->
+          <ellipse cx="48" cy="84" rx="34" ry="5" fill="#cbd5e1" />
+          <!-- Bottom cake layer -->
+          <rect x="20" y="58" width="56" height="24" rx="4" fill="#f472b6" />
+          <path d="M20 62 Q27 68 34 62 Q41 68 48 62 Q55 68 62 62 Q69 68 76 62 L76 58 L20 58 Z" fill="#fef3c7" />
+          <!-- Top cake layer -->
+          <rect x="28" y="38" width="40" height="20" rx="4" fill="#38bdf8" />
+          <path d="M28 42 Q34 47 40 42 Q46 47 52 42 Q58 47 64 42 Q66 44 68 42 L68 38 L28 38 Z" fill="#fef3c7" />
+          <!-- Candles -->
+          <rect x="37" y="24" width="3.5" height="14" rx="1" fill="#fbbf24" />
+          <rect x="46.5" y="22" width="3.5" height="16" rx="1" fill="#a855f7" />
+          <rect x="56" y="24" width="3.5" height="14" rx="1" fill="#34d399" />
+          <!-- Flames -->
+          <ellipse class="cat-eye" cx="38.7" cy="20" rx="2.2" ry="3.6" fill="#fb923c" />
+          <ellipse class="cat-eye" cx="48.2" cy="18" rx="2.2" ry="3.6" fill="#fbbf24" />
+          <ellipse class="cat-eye" cx="57.7" cy="20" rx="2.2" ry="3.6" fill="#fb923c" />
+        </svg>
+      }
       @case ('christmas') {
         <!-- Snowman (Boneco de Neve) sitting on the footer -->
         <svg class="footer-pet footer-pet--snowman" viewBox="0 0 96 96" aria-hidden="true">

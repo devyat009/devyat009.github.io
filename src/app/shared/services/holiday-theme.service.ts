@@ -8,6 +8,7 @@ export type HolidayId =
   | 'new-year'
   | 'carnival'
   | 'easter'
+  | 'birthday'
   | 'festa-junina'
   | 'halloween'
   | 'christmas';
@@ -24,6 +25,7 @@ export const HOLIDAY_METADATA: readonly HolidayMetadata[] = [
   { id: 'new-year', labelKey: 'HOLIDAY_NEW_YEAR', icon: 'celebration' },
   { id: 'carnival', labelKey: 'HOLIDAY_CARNIVAL', icon: 'festival' },
   { id: 'easter', labelKey: 'HOLIDAY_EASTER', icon: 'egg' },
+  { id: 'birthday', labelKey: 'HOLIDAY_BIRTHDAY', icon: 'cake' },
   { id: 'festa-junina', labelKey: 'HOLIDAY_FESTA_JUNINA', icon: 'local_fire_department' },
   { id: 'halloween', labelKey: 'HOLIDAY_HALLOWEEN', icon: 'pest_control' },
   { id: 'christmas', labelKey: 'HOLIDAY_CHRISTMAS', icon: 'ac_unit' },
@@ -131,6 +133,7 @@ export class HolidayThemeService {
       { id: 'new-year', date: new Date(year, 0, 1) },
       { id: 'carnival', date: carnival },
       { id: 'easter', date: easter },
+      { id: 'birthday', date: new Date(year, 4, 12) },
       { id: 'festa-junina', date: new Date(year, 5, 24) },
       { id: 'halloween', date: new Date(year, 9, 31) },
       { id: 'christmas', date: new Date(year, 11, 25) },

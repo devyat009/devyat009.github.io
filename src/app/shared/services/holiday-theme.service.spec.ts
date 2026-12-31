@@ -53,4 +53,13 @@ describe('HolidayThemeService', () => {
     expect(service.resolveHolidayForDate(new Date(2026, 3, 5, 12, 0))).toBe('easter');
     expect(service.resolveHolidayForDate(new Date(2026, 1, 17, 12, 0))).toBe('carnival');
   });
+
+  it('should resolve Birthday (May 12) for its full Sunday-Saturday week', () => {
+    // 2026: May 12 is Tuesday -> Sun May 10 to Sat May 16
+    expect(service.resolveHolidayForDate(new Date(2026, 4, 9, 23, 59))).toBe('none');
+    expect(service.resolveHolidayForDate(new Date(2026, 4, 10, 0, 0))).toBe('birthday');
+    expect(service.resolveHolidayForDate(new Date(2026, 4, 12, 12, 0))).toBe('birthday');
+    expect(service.resolveHolidayForDate(new Date(2026, 4, 16, 23, 59))).toBe('birthday');
+    expect(service.resolveHolidayForDate(new Date(2026, 4, 17, 0, 0))).toBe('none');
+  });
 });

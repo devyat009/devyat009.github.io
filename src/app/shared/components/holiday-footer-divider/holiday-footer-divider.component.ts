@@ -13,6 +13,7 @@ const GREETINGS: Partial<Record<HolidayId, GreetingConfig>> = {
   'new-year': { key: 'HOLIDAY_GREETING_NEW_YEAR', icon: 'celebration', accentClass: 'greeting--new-year' },
   carnival: { key: 'HOLIDAY_GREETING_CARNIVAL', icon: 'festival', accentClass: 'greeting--carnival' },
   easter: { key: 'HOLIDAY_GREETING_EASTER', icon: 'egg', accentClass: 'greeting--easter' },
+  birthday: { key: 'HOLIDAY_GREETING_BIRTHDAY', icon: 'cake', accentClass: 'greeting--birthday' },
   'festa-junina': { key: 'HOLIDAY_GREETING_FESTA_JUNINA', icon: 'local_fire_department', accentClass: 'greeting--festa-junina' },
   halloween: { key: 'HOLIDAY_GREETING_HALLOWEEN', icon: 'pest_control', accentClass: 'greeting--halloween' },
 };
@@ -61,6 +62,11 @@ const GREETINGS: Partial<Record<HolidayId, GreetingConfig>> = {
     .greeting--easter {
       color: #f9a8d4;
       border-color: rgba(249, 168, 212, 0.35);
+    }
+
+    .greeting--birthday {
+      color: #f472b6;
+      border-color: rgba(244, 114, 182, 0.4);
     }
 
     .greeting--festa-junina {

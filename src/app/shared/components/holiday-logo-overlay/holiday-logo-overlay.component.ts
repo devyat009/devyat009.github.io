@@ -25,6 +25,14 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
           <rect x="29" y="29" width="6" height="5" rx="1" fill="#fbbf24" />
         </svg>
       }
+      @case ('birthday') {
+        <!-- Birthday Party Hat on HS Logo -->
+        <svg class="logo-hat logo-hat--party" viewBox="0 0 56 48" aria-hidden="true">
+          <polygon points="12,40 28,8 44,40" fill="#ec4899" stroke="#f472b6" stroke-width="1.2" />
+          <path d="M18 28 L38 28 M15 34 L41 34" stroke="#fbbf24" stroke-width="3" />
+          <circle cx="28" cy="7" r="4.5" fill="#38bdf8" />
+        </svg>
+      }
       @case ('festa-junina') {
         <!-- Chapéu de Palha on HS Logo -->
         <svg class="logo-hat logo-hat--straw" viewBox="0 0 68 44" aria-hidden="true">
@@ -92,6 +100,13 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
       width: 42px;
       height: 24px;
       transform: translateX(-50%) rotate(-6deg);
+    }
+
+    .logo-hat--party {
+      top: -11px;
+      width: 30px;
+      height: 24px;
+      transform: translateX(-50%) rotate(-8deg);
     }
 
     .logo-hat--bunny-ears {

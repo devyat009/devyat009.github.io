@@ -25,6 +25,7 @@ import { CarnivalConfettiRenderer } from './renderers/carnival-confetti.renderer
 import { EasterPetalsRenderer } from './renderers/easter-petals.renderer';
 import { FestaJuninaEmbersRenderer } from './renderers/festa-junina-embers.renderer';
 import { HalloweenBatsRenderer } from './renderers/halloween-bats.renderer';
+import { BirthdayBalloonsRenderer } from './renderers/birthday-balloons.renderer';
 
 const RENDERERS: Record<HolidayId, () => HolidayParticleRenderer> = {
   none: () => new ConstellationRenderer(),
@@ -32,6 +33,7 @@ const RENDERERS: Record<HolidayId, () => HolidayParticleRenderer> = {
   'new-year': () => new NewYearFireworksRenderer(),
   carnival: () => new CarnivalConfettiRenderer(),
   easter: () => new EasterPetalsRenderer(),
+  birthday: () => new BirthdayBalloonsRenderer(),
   'festa-junina': () => new FestaJuninaEmbersRenderer(),
   halloween: () => new HalloweenBatsRenderer(),
 };

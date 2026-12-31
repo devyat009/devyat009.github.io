@@ -62,6 +62,21 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       animation-delay: 0.9s;
     }
 
+    :host-context(body.theme-light) .shimmer-line {
+      background: linear-gradient(90deg, transparent, #b45309, #d97706, #92400e, #b45309, transparent);
+      background-size: 200% 100%;
+    }
+
+    :host-context(body.theme-light) .sparkle {
+      background: #b45309;
+      box-shadow: 0 0 6px 1px rgba(180, 83, 9, 0.55);
+    }
+
+    :host-context(body.theme-light) .sparkle:nth-child(even) {
+      background: #475569;
+      box-shadow: 0 0 6px 1px rgba(71, 85, 105, 0.45);
+    }
+
     @keyframes gold-shimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
