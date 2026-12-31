@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
 const BULB_COUNT = 28;
 
@@ -13,7 +13,10 @@ const BULB_COUNT = 28;
       </svg>
       <ul class="lightrope">
         @for (bulb of bulbs; track bulb) {
-          <li [style.left.%]="((bulb + 0.5) / bulbCount) * 100"></li>
+          <li
+            [style.left.%]="((bulb + 0.5) / bulbCount) * 100"
+            [class.bulb-off]="offBulbs().has(bulb)"
+            (click)="toggleBulb(bulb)"></li>
         }
       </ul>
     </div>
@@ -65,6 +68,15 @@ const BULB_COUNT = 28;
       background: #ff3b5c;
       box-shadow: 0 2px 14px 2px rgba(255, 59, 92, 0.85);
       animation: twinkle-a 1.8s infinite alternate ease-in-out;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .lightrope li.bulb-off {
+      animation: none !important;
+      opacity: 0.2 !important;
+      box-shadow: none !important;
+      filter: grayscale(0.7);
     }
 
     /* Socket cap anchored directly onto the wire at y=8 */
@@ -126,6 +138,16 @@ export class ChristmasLightsBannerComponent {
   readonly bulbCount = BULB_COUNT;
   readonly bulbs = Array.from({ length: BULB_COUNT }, (_, i) => i);
   readonly wirePath = this.buildWirePath(BULB_COUNT);
+  readonly offBulbs = signal<Set<number>>(new Set());
+
+  toggleBulb(index: number): void {
+    this.offBulbs.update(prev => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
+  }
 
   private buildWirePath(count: number): string {
     const seg = 100;

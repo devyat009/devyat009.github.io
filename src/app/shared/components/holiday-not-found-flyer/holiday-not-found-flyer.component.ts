@@ -125,6 +125,18 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
           <ellipse cx="108" cy="36" rx="3" ry="6" transform="rotate(-15 108 36)" fill="rgba(255,255,255,0.45)" />
         </svg>
       }
+      @case ('programmers-day') {
+        <!-- Flying Retro Terminal 404 -->
+        <svg viewBox="0 0 180 120" width="170" height="114" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="34" y="28" width="112" height="66" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2.5" />
+          <rect x="42" y="36" width="96" height="50" rx="5" fill="#022c22" />
+          <text x="90" y="60" text-anchor="middle" font-family="monospace" font-size="16" font-weight="bold" fill="#34d399">&lt;404/&gt;</text>
+          <text x="90" y="76" text-anchor="middle" font-family="monospace" font-size="9" fill="#6ee7b7">0x100 = 256</text>
+          <circle class="ufo-light l2" cx="44" cy="32" r="2" fill="#ef4444" />
+          <circle class="ufo-light l3" cx="51" cy="32" r="2" fill="#fbbf24" />
+          <circle class="ufo-light l4" cx="58" cy="32" r="2" fill="#10b981" />
+        </svg>
+      }
       @case ('festa-junina') {
         <!-- Balão Junino (São João Hot Air Balloon) -->
         <svg viewBox="0 0 180 120" width="170" height="114" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

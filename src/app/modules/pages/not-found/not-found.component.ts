@@ -4,7 +4,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { SharedTranslationService } from 'src/app/core/translation/shared-translation-service.component';
 import { StorageService } from 'src/app/shared/services/storageService.service';
-import { StarsComponent } from 'src/app/shared/components/stars/stars.component';
 import { HolidayNotFoundFlyerComponent } from 'src/app/shared/components/holiday-not-found-flyer/holiday-not-found-flyer.component';
 
 @Component({
@@ -16,7 +15,6 @@ import { HolidayNotFoundFlyerComponent } from 'src/app/shared/components/holiday
   imports: [
     TranslateModule,
     RouterLink,
-    StarsComponent,
     HolidayNotFoundFlyerComponent
 ],
 })

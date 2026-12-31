@@ -2,7 +2,6 @@ import { NgClass, NgStyle } from "@angular/common";
 import { Component, ElementRef, QueryList, ViewChildren, ViewChild, AfterViewInit, HostListener, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { TranslateModule } from "@ngx-translate/core";
 import { FooterComponent } from "src/app/shared/components/footer/footer.component";
-import { StarsComponent } from "src/app/shared/components/stars/stars.component";
 import { ImageModalService } from "src/app/shared/services/image-modal.service";
 
 interface TimelineImage {
@@ -46,8 +45,7 @@ interface HobbyPhoto {
     TranslateModule,
     FooterComponent,
     NgClass,
-    NgStyle,
-    StarsComponent
+    NgStyle
 ]
 })
 export class AboutComponent implements AfterViewInit, OnInit {

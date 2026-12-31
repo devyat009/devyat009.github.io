@@ -13,8 +13,7 @@ import { StarsComponent } from "src/app/shared/components/stars/stars.component"
   imports: [
     FormsModule,
     TranslateModule,
-    FooterComponent,
-    StarsComponent
+    FooterComponent
 ]
 })
 export class ContactComponent {

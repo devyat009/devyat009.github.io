@@ -18,6 +18,16 @@
   color: var(--selection-text, #ffffff);
 }
 
+// Seasonal selection & scrollbar accents
+body.holiday-christmas { --selection-bg: #dc2626; --selection-text: #ffffff; scrollbar-color: #dc2626 transparent; }
+body.holiday-halloween { --selection-bg: #9333ea; --selection-text: #ffffff; scrollbar-color: #f97316 transparent; }
+body.holiday-new-year { --selection-bg: #d97706; --selection-text: #ffffff; scrollbar-color: #d97706 transparent; }
+body.holiday-carnival { --selection-bg: #ff006e; --selection-text: #ffffff; scrollbar-color: #ff006e transparent; }
+body.holiday-easter { --selection-bg: #ec4899; --selection-text: #ffffff; scrollbar-color: #f472b6 transparent; }
+body.holiday-birthday { --selection-bg: #ec4899; --selection-text: #ffffff; scrollbar-color: #ec4899 transparent; }
+body.holiday-festa-junina { --selection-bg: #ea580c; --selection-text: #ffffff; scrollbar-color: #ea580c transparent; }
+body.holiday-programmers-day { --selection-bg: #059669; --selection-text: #ffffff; scrollbar-color: #10b981 transparent; }
+
 // Brand styling for SEST SENAT (heavy bold italic font)
 .sest-senat-brand {
   font-family: 'Arial Black', Impact, 'Roboto', sans-serif;

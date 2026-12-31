@@ -7,6 +7,7 @@ import { EasterBannerComponent } from './easter/easter-banner.component';
 import { FestaJuninaBannerComponent } from './festa-junina/festa-junina-banner.component';
 import { HalloweenBannerComponent } from './halloween/halloween-banner.component';
 import { BirthdayBannerComponent } from './birthday/birthday-banner.component';
+import { ProgrammersDayBannerComponent } from './programmers-day/programmers-day-banner.component';
 
 @Component({
   selector: 'app-holiday-banner',
@@ -20,6 +21,7 @@ import { BirthdayBannerComponent } from './birthday/birthday-banner.component';
     FestaJuninaBannerComponent,
     HalloweenBannerComponent,
     BirthdayBannerComponent,
+    ProgrammersDayBannerComponent,
   ],
   template: `
     @switch (activeHoliday()) {
@@ -40,6 +42,9 @@ import { BirthdayBannerComponent } from './birthday/birthday-banner.component';
       }
       @case ('festa-junina') {
         <app-festa-junina-banner />
+      }
+      @case ('programmers-day') {
+        <app-programmers-day-banner />
       }
       @case ('halloween') {
         <app-halloween-banner />

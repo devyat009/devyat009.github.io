@@ -1,9 +1,9 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { FooterComponent } from "src/app/shared/components/footer/footer.component";
-import { StarsComponent } from "src/app/shared/components/stars/stars.component";
-import { ImageModalService } from "src/app/shared/services/image-modal.service";
+import { FooterComponent } from 'src/app/shared/components/footer/footer.component';
+import { ImageModalService } from 'src/app/shared/services/image-modal.service';
+import { HolidayThemeService } from 'src/app/shared/services/holiday-theme.service';
 
 @Component({
   selector: 'home-page',
@@ -13,17 +13,18 @@ import { ImageModalService } from "src/app/shared/services/image-modal.service";
   imports: [
     TranslateModule,
     RouterLink,
-    FooterComponent,
-    StarsComponent
+    FooterComponent
   ]
 })
 export class HomeComponent {
+  private readonly holidayService = inject(HolidayThemeService);
+  readonly activeHolidayMeta = this.holidayService.activeHolidayMeta;
+
   constructor(private imageModalService: ImageModalService) {}
 
   openImage(src: string, alt?: string, caption?: string, title?: string) {
     this.imageModalService.open({ src, alt, caption, title });
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 }

@@ -61,6 +61,16 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
           <path d="M19 25 Q34 27 49 25 L50 29 Q34 31 18 29 Z" fill="#dc2626" />
         </svg>
       }
+      @case ('programmers-day') {
+        <!-- Cool Syntax Glasses / Code Tag on HS Logo -->
+        <svg class="logo-code-glasses" viewBox="0 0 64 26" aria-hidden="true">
+          <rect x="6" y="6" width="22" height="14" rx="3" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+          <rect x="36" y="6" width="22" height="14" rx="3" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+          <line x1="28" y1="12" x2="36" y2="12" stroke="#10b981" stroke-width="2.2" />
+          <text x="17" y="16" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold" fill="#34d399">0</text>
+          <text x="47" y="16" text-anchor="middle" font-size="9" font-family="monospace" font-weight="bold" fill="#34d399">1</text>
+        </svg>
+      }
       @case ('easter') {
         <!-- Bunny Ears on top of HS Logo -->
         <svg class="logo-hat logo-hat--bunny-ears" viewBox="0 0 64 44" aria-hidden="true">
@@ -85,11 +95,13 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
     :host {
       position: absolute;
       inset: 0;
+      z-index: 10;
       pointer-events: none;
       overflow: visible;
     }
 
     .logo-hat {
+      display: block;
       position: absolute;
       left: 50%;
       pointer-events: none;
@@ -142,13 +154,24 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
     }
 
     .logo-carnival-mask {
+      display: block;
       position: absolute;
       left: 50%;
-      top: 32%;
-      width: 40px;
-      height: 25px;
+      top: 36%;
+      width: 38px;
+      height: 24px;
       transform: translate(-50%, -50%) rotate(-5deg);
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+    }
+
+    .logo-code-glasses {
+      position: absolute;
+      left: 50%;
+      top: 44%;
+      width: 36px;
+      height: 15px;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.55));
     }
   `],
 })

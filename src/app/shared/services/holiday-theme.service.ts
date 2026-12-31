@@ -10,6 +10,7 @@ export type HolidayId =
   | 'easter'
   | 'birthday'
   | 'festa-junina'
+  | 'programmers-day'
   | 'halloween'
   | 'christmas';
 
@@ -18,17 +19,19 @@ export type HolidayPreviewMode = 'auto' | HolidayId;
 export interface HolidayMetadata {
   id: Exclude<HolidayId, 'none'>;
   labelKey: string;
+  greetingKey: string;
   icon: string;
 }
 
 export const HOLIDAY_METADATA: readonly HolidayMetadata[] = [
-  { id: 'new-year', labelKey: 'HOLIDAY_NEW_YEAR', icon: 'celebration' },
-  { id: 'carnival', labelKey: 'HOLIDAY_CARNIVAL', icon: 'festival' },
-  { id: 'easter', labelKey: 'HOLIDAY_EASTER', icon: 'egg' },
-  { id: 'birthday', labelKey: 'HOLIDAY_BIRTHDAY', icon: 'cake' },
-  { id: 'festa-junina', labelKey: 'HOLIDAY_FESTA_JUNINA', icon: 'local_fire_department' },
-  { id: 'halloween', labelKey: 'HOLIDAY_HALLOWEEN', icon: 'pest_control' },
-  { id: 'christmas', labelKey: 'HOLIDAY_CHRISTMAS', icon: 'ac_unit' },
+  { id: 'new-year', labelKey: 'HOLIDAY_NEW_YEAR', greetingKey: 'HOLIDAY_GREETING_NEW_YEAR', icon: 'celebration' },
+  { id: 'carnival', labelKey: 'HOLIDAY_CARNIVAL', greetingKey: 'HOLIDAY_GREETING_CARNIVAL', icon: 'festival' },
+  { id: 'easter', labelKey: 'HOLIDAY_EASTER', greetingKey: 'HOLIDAY_GREETING_EASTER', icon: 'egg' },
+  { id: 'birthday', labelKey: 'HOLIDAY_BIRTHDAY', greetingKey: 'HOLIDAY_GREETING_BIRTHDAY', icon: 'cake' },
+  { id: 'festa-junina', labelKey: 'HOLIDAY_FESTA_JUNINA', greetingKey: 'HOLIDAY_GREETING_FESTA_JUNINA', icon: 'local_fire_department' },
+  { id: 'programmers-day', labelKey: 'HOLIDAY_PROGRAMMERS_DAY', greetingKey: 'HOLIDAY_GREETING_PROGRAMMERS_DAY', icon: 'terminal' },
+  { id: 'halloween', labelKey: 'HOLIDAY_HALLOWEEN', greetingKey: 'HOLIDAY_GREETING_HALLOWEEN', icon: 'pest_control' },
+  { id: 'christmas', labelKey: 'HOLIDAY_CHRISTMAS', greetingKey: 'HOLIDAY_GREETING_CHRISTMAS', icon: 'ac_unit' },
 ] as const;
 
 const PREVIEW_STORAGE_KEY = 'holiday-preview';
@@ -56,6 +59,12 @@ export class HolidayThemeService {
       return preview;
     }
     return this._detectedHoliday();
+  });
+
+  readonly activeHolidayMeta = computed<HolidayMetadata | null>(() => {
+    const id = this.activeHoliday();
+    if (id === 'none') return null;
+    return HOLIDAY_METADATA.find(h => h.id === id) ?? null;
   });
 
   constructor(
@@ -135,6 +144,7 @@ export class HolidayThemeService {
       { id: 'easter', date: easter },
       { id: 'birthday', date: new Date(year, 4, 12) },
       { id: 'festa-junina', date: new Date(year, 5, 24) },
+      { id: 'programmers-day', date: new Date(year, 0, 256) }, // 256th day of year (Sep 13 or Sep 12 in leap years)
       { id: 'halloween', date: new Date(year, 9, 31) },
       { id: 'christmas', date: new Date(year, 11, 25) },
     ];
