@@ -92,6 +92,7 @@
     .cover {
       width: 145px;
       flex-shrink: 0;
+      overflow: hidden;
       background: var(--proj-cover-empty-bg);
 
       .cover-img {
