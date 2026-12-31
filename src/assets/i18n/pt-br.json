@@ -1,4 +1,11 @@
 {
   "PAGE_TITLE": "Higor Stanley",
-  "DESCRIPTION": "Olá Mundo"
+  "DESCRIPTION": "Olá Mundo",
+  "HOLIDAY_GREETING_CHRISTMAS": "Feliz Natal!",
+  "HOLIDAY_GREETING_NEW_YEAR": "Feliz Ano Novo!",
+  "HOLIDAY_GREETING_CARNIVAL": "Feliz Carnaval!",
+  "HOLIDAY_GREETING_EASTER": "Feliz Páscoa!",
+  "HOLIDAY_GREETING_BIRTHDAY": "Feliz Aniversário, Higor!",
+  "HOLIDAY_GREETING_FESTA_JUNINA": "Feliz Festa Junina!",
+  "HOLIDAY_GREETING_HALLOWEEN": "Feliz Halloween!"
 }

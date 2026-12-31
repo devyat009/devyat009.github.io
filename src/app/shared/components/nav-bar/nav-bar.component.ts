@@ -1,9 +1,12 @@
-import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Output, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Output, ChangeDetectionStrategy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { ThemeService } from '../../services/theming.service';
 import { StorageService } from '../../services/storageService.service';
+import { HolidayPreviewMode, HolidayThemeService } from '../../services/holiday-theme.service';
+import { HolidayBannerComponent } from '../holiday-banners/holiday-banner.component';
+import { HolidayLogoOverlayComponent } from '../holiday-logo-overlay/holiday-logo-overlay.component';
 import { SharedTranslationService } from 'src/app/core/translation/shared-translation-service.component';
 import { environment } from 'src/environments/environment';
 
@@ -16,18 +19,28 @@ import { environment } from 'src/environments/environment';
     CommonModule,
     TranslateModule,
     RouterLink,
-    RouterLinkActive
+    RouterLinkActive,
+    HolidayBannerComponent,
+    HolidayLogoOverlayComponent
   ],
 })
 export class NavBarComponent {
   @Output() switchLang = new EventEmitter<string>();
 
+  private readonly holidayService = inject(HolidayThemeService);
+
   readonly isOpenToWork: boolean = Boolean(environment.openToWork);
+  readonly isLocalDev: boolean = this.holidayService.isLocalDev;
+  readonly holidayOptions = this.holidayService.holidays;
+  readonly previewMode = this.holidayService.previewMode;
+  readonly activeHoliday = this.holidayService.activeHoliday;
+
   theme: boolean = false; // false = light, true = dark
   currentLang: string = '';
 
   animateIcon: boolean = false;
   showMobileMenu: boolean = false;
+  showHolidayMenu: boolean = false;
 
   constructor(
     private _themeService: ThemeService,
@@ -58,10 +71,16 @@ export class NavBarComponent {
     this._router.navigate([route]);
   }
 
+  selectHolidayPreview(mode: HolidayPreviewMode): void {
+    this.holidayService.setPreviewMode(mode);
+    this.showHolidayMenu = false;
+  }
+
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent) {
-    if (this.showMobileMenu && !this._elementRef.nativeElement.contains(event.target)) {
+    if (!this._elementRef.nativeElement.contains(event.target)) {
       this.showMobileMenu = false;
+      this.showHolidayMenu = false;
     }
   }
 }
