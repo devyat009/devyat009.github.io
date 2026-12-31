@@ -9,5 +9,20 @@
   "HOLIDAY_GREETING_FESTA_JUNINA": "Happy Festa Junina!",
   "HOLIDAY_GREETING_PROGRAMMERS_DAY": "Happy Programmer's Day!",
   "HOLIDAY_GREETING_HALLOWEEN": "Happy Halloween!",
-  "COOKIES_POLICY": "Cookie Policy"
+  "COOKIES_POLICY": "Cookie Policy",
+  "EMAIL_COPY": "Copy email",
+  "EMAIL_COPIED": "Copied!",
+  "CMD_PALETTE_TITLE": "Quick Command Palette (Ctrl+K)",
+  "CMD_PALETTE_PLACEHOLDER": "Type a page or action...",
+  "CMD_PALETTE_EMPTY": "No matching commands.",
+  "CMD_GROUP_NAV": "Navigate",
+  "CMD_GROUP_ACTION": "Action",
+  "CMD_NAV_HOME": "Go to Home",
+  "CMD_NAV_PROJECTS": "Go to Projects",
+  "CMD_NAV_ABOUT": "Go to About Me",
+  "CMD_NAV_CONTACT": "Go to Contact",
+  "CMD_NAV_COOKIES": "Go to Cookie Policy",
+  "CMD_ACTION_THEME": "Toggle Light / Dark Theme",
+  "CMD_ACTION_LANG": "Switch Language (PT-BR / EN)",
+  "CMD_ACTION_COPY_EMAIL": "Copy Email Address"
 }

@@ -7,6 +7,7 @@ import { SharedTranslationService } from './core/translation/shared-translation-
 import { AppLoadingComponent } from './shared/components/app-loading/app-loading.component';
 import { ImageModalComponent } from './shared/components/image-modal/image-modal.component';
 import { StarsComponent } from './shared/components/stars/stars.component';
+import { CommandPaletteComponent } from './shared/components/command-palette/command-palette.component';
 import { SeoService } from './shared/services/seo.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
@@ -21,7 +22,8 @@ import { Subscription } from 'rxjs';
     NavBarComponent,
     AppLoadingComponent,
     ImageModalComponent,
-    StarsComponent
+    StarsComponent,
+    CommandPaletteComponent
   ],
 })
 export class AppComponent implements OnDestroy {
