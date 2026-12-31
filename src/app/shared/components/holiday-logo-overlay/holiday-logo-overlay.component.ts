@@ -25,6 +25,21 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
           <rect x="29" y="29" width="6" height="5" rx="1" fill="#fbbf24" />
         </svg>
       }
+      @case ('carnival') {
+        <!-- Carnival Mask on HS Logo -->
+        <svg class="logo-carnival-mask" viewBox="0 0 64 40" aria-hidden="true">
+          <!-- Feathers -->
+          <path d="M30 16 Q22 4 14 8 Q22 14 28 18" fill="#ff006e" />
+          <path d="M32 15 Q32 2 35 4 Q36 10 34 15" fill="#ffbe0b" />
+          <path d="M34 16 Q42 4 50 8 Q42 14 36 18" fill="#06d6a0" />
+          <!-- Mask -->
+          <path d="M12 22 Q22 14 32 20 Q42 14 52 22 Q49 32 39 30 Q35 28 32 25 Q29 28 25 30 Q15 32 12 22 Z" fill="#8338ec" stroke="#ffbe0b" stroke-width="1.6" />
+          <!-- Eye cutouts -->
+          <ellipse cx="23" cy="23" rx="4.5" ry="2.6" fill="#0f172a" />
+          <ellipse cx="41" cy="23" rx="4.5" ry="2.6" fill="#0f172a" />
+          <circle cx="32" cy="20.5" r="1.8" fill="#ffbe0b" />
+        </svg>
+      }
       @case ('birthday') {
         <!-- Birthday Party Hat on HS Logo -->
         <svg class="logo-hat logo-hat--party" viewBox="0 0 56 48" aria-hidden="true">
@@ -124,6 +139,16 @@ import { HolidayThemeService } from '../../services/holiday-theme.service';
       height: 14px;
       transform: translate(-50%, -50%);
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+    }
+
+    .logo-carnival-mask {
+      position: absolute;
+      left: 50%;
+      top: 32%;
+      width: 40px;
+      height: 25px;
+      transform: translate(-50%, -50%) rotate(-5deg);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
     }
   `],
 })
