@@ -105,6 +105,8 @@
             (click)="showHolidayMenu = !showHolidayMenu; showMobileMenu = false"
             class="action-btn holiday-toggle-btn"
             [class.holiday-active]="activeHoliday() !== 'none'"
+            aria-haspopup="menu"
+            [attr.aria-expanded]="showHolidayMenu"
             [attr.title]="'HOLIDAY_PREVIEW' | translate"
             [attr.aria-label]="'HOLIDAY_PREVIEW' | translate">
             <i class="material-symbols-outlined text-xl">celebration</i>
@@ -149,6 +151,7 @@
         <button type="button"
           (click)="showMobileMenu = !showMobileMenu; showHolidayMenu = false"
           class="action-btn mobile-menu-btn group"
+          [attr.aria-expanded]="showMobileMenu"
           aria-label="Menu">
           <i class="material-symbols-outlined text-2xl transition-transform duration-300"
             [ngClass]="{'rotate-90': showMobileMenu}">
