@@ -1,0 +1,161 @@
+<div class="flex flex-col min-h-screen">
+  <div class="flex-1">
+    <div class="wrapper">
+      <div class="cookies-page max-w-4xl mx-auto py-10">
+        <!-- Header -->
+        <div class="mb-8 animate-fade-in">
+          <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-semibold bg-[var(--dock-bg)] border border-[var(--glass-border)] t-secondary mb-3">
+            <i class="material-symbols-outlined text-sm">cookie</i>
+            {{ 'COOKIES_BADGE' | translate }}
+          </span>
+          <h1 class="t-primary text-3xl sm:text-4xl font-bold">{{ 'COOKIES_TITLE' | translate }}</h1>
+          <p class="t-fourth text-xs sm:text-sm mt-2">
+            {{ 'COOKIES_UPDATED' | translate }}
+          </p>
+        </div>
+
+        <!-- Main Glass Card -->
+        <article class="cookies-card rounded-2xl p-6 sm:p-8 space-y-8 animate-fade-in-delay">
+          <!-- Collapsible On This Page TOC -->
+          <div class="toc-box rounded-xl p-4">
+            <button
+              type="button"
+              (click)="toggleToc()"
+              class="w-full flex items-center justify-between text-sm font-semibold t-primary cursor-pointer">
+              <span class="inline-flex items-center gap-2">
+                <i class="material-symbols-outlined text-base t-secondary">list</i>
+                {{ 'COOKIES_TOC_TITLE' | translate }}
+              </span>
+              <i class="material-symbols-outlined text-lg transition-transform duration-200" [class.rotate-180]="tocOpen()">
+                expand_more
+              </i>
+            </button>
+
+            @if (tocOpen()) {
+              <nav class="mt-3 pt-3 border-t border-[var(--glass-border)] flex flex-col gap-2 text-sm">
+                <button type="button" (click)="scrollTo('why-no-banner')" class="toc-link text-left">
+                  {{ 'COOKIES_S0_TITLE' | translate }}
+                </button>
+                <button type="button" (click)="scrollTo('what-is-storage')" class="toc-link text-left">
+                  {{ 'COOKIES_S1_TITLE' | translate }}
+                </button>
+                <button type="button" (click)="scrollTo('how-we-use')" class="toc-link text-left">
+                  {{ 'COOKIES_S2_TITLE' | translate }}
+                </button>
+                <button type="button" (click)="scrollTo('managing-storage')" class="toc-link text-left">
+                  {{ 'COOKIES_S3_TITLE' | translate }}
+                </button>
+                <button type="button" (click)="scrollTo('contact-updates')" class="toc-link text-left">
+                  {{ 'COOKIES_S4_TITLE' | translate }}
+                </button>
+              </nav>
+            }
+          </div>
+
+          <p class="t-fifth text-sm sm:text-base leading-relaxed">
+            {{ 'COOKIES_INTRO' | translate }}
+          </p>
+
+          <!-- Section 0 -->
+          <section id="why-no-banner" class="space-y-3 scroll-mt-24">
+            <h2 class="t-primary text-xl font-bold">{{ 'COOKIES_S0_TITLE' | translate }}</h2>
+            <p class="t-fifth text-sm sm:text-base leading-relaxed">{{ 'COOKIES_S0_P1' | translate }}</p>
+            <p class="t-fifth text-sm sm:text-base leading-relaxed">{{ 'COOKIES_S0_P2' | translate }}</p>
+          </section>
+
+          <!-- Section 1 -->
+          <section id="what-is-storage" class="space-y-3 scroll-mt-24">
+            <h2 class="t-primary text-xl font-bold">{{ 'COOKIES_S1_TITLE' | translate }}</h2>
+            <ul class="list-disc pl-5 space-y-2 t-fifth text-sm sm:text-base leading-relaxed">
+              <li><strong class="t-primary">HTTP Cookies:</strong> {{ 'COOKIES_S1_COOKIES' | translate }}</li>
+              <li><strong class="t-primary">Local Storage (<code>localStorage</code>):</strong> {{ 'COOKIES_S1_LOCAL' | translate }}</li>
+              <li><strong class="t-primary">Session Storage (<code>sessionStorage</code>):</strong> {{ 'COOKIES_S1_SESSION' | translate }}</li>
+            </ul>
+          </section>
+
+          <!-- Section 2 -->
+          <section id="how-we-use" class="space-y-4 scroll-mt-24">
+            <h2 class="t-primary text-xl font-bold">{{ 'COOKIES_S2_TITLE' | translate }}</h2>
+            <p class="t-fifth text-sm sm:text-base leading-relaxed">{{ 'COOKIES_S2_INTRO' | translate }}</p>
+
+            <div class="overflow-x-auto rounded-xl border border-[var(--glass-border)]">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-[var(--glass-border)] bg-[var(--dock-bg)]">
+                    <th class="py-3 px-4 font-semibold t-primary">{{ 'COOKIES_TABLE_KEY' | translate }}</th>
+                    <th class="py-3 px-4 font-semibold t-primary">{{ 'COOKIES_TABLE_TYPE' | translate }}</th>
+                    <th class="py-3 px-4 font-semibold t-primary">{{ 'COOKIES_TABLE_PURPOSE' | translate }}</th>
+                    <th class="py-3 px-4 font-semibold t-primary">{{ 'COOKIES_TABLE_DURATION' | translate }}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--glass-border)] t-fifth">
+                  <tr>
+                    <td class="py-3 px-4 font-mono t-secondary">theme</td>
+                    <td class="py-3 px-4">localStorage</td>
+                    <td class="py-3 px-4">{{ 'COOKIES_ROW_THEME' | translate }}</td>
+                    <td class="py-3 px-4">{{ 'COOKIES_DUR_PERSISTENT' | translate }}</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono t-secondary">language</td>
+                    <td class="py-3 px-4">localStorage</td>
+                    <td class="py-3 px-4">{{ 'COOKIES_ROW_LANG' | translate }}</td>
+                    <td class="py-3 px-4">{{ 'COOKIES_DUR_PERSISTENT' | translate }}</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-4 font-mono t-secondary">redirect</td>
+                    <td class="py-3 px-4">sessionStorage</td>
+                    <td class="py-3 px-4">{{ 'COOKIES_ROW_REDIRECT' | translate }}</td>
+                    <td class="py-3 px-4">{{ 'COOKIES_DUR_SESSION' | translate }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="t-fifth text-xs sm:text-sm leading-relaxed">
+              {{ 'COOKIES_S2_SUBDOMAINS' | translate }}
+            </p>
+            <p class="t-fifth text-xs sm:text-sm leading-relaxed">
+              {{ 'COOKIES_S2_EXTERNAL' | translate }}
+            </p>
+          </section>
+
+          <!-- Section 3 -->
+          <section id="managing-storage" class="space-y-3 scroll-mt-24">
+            <h2 class="t-primary text-xl font-bold">{{ 'COOKIES_S3_TITLE' | translate }}</h2>
+            <p class="t-fifth text-sm sm:text-base leading-relaxed">{{ 'COOKIES_S3_P1' | translate }}</p>
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                (click)="clearSiteStorage()"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[var(--primary-color)] text-white hover:opacity-90 transition cursor-pointer">
+                <i class="material-symbols-outlined text-base">delete_sweep</i>
+                {{ 'COOKIES_CLEAR_BTN' | translate }}
+              </button>
+              @if (cleared()) {
+                <span class="text-xs sm:text-sm font-medium text-emerald-500">
+                  {{ 'COOKIES_CLEARED_MSG' | translate }}
+                </span>
+              }
+            </div>
+          </section>
+
+          <!-- Section 4 -->
+          <section id="contact-updates" class="space-y-3 scroll-mt-24">
+            <h2 class="t-primary text-xl font-bold">{{ 'COOKIES_S4_TITLE' | translate }}</h2>
+            <p class="t-fifth text-sm sm:text-base leading-relaxed">{{ 'COOKIES_S4_P1' | translate }}</p>
+            <div class="flex flex-wrap gap-3 pt-1 text-sm">
+              <a routerLink="/contact" class="t-secondary underline font-medium">
+                {{ 'COOKIES_CONTACT_LINK' | translate }}
+              </a>
+              <span class="t-fourth">•</span>
+              <a href="mailto:stanleyhigor1&#64;gmail.com" class="t-secondary underline font-medium">
+                stanleyhigor1&#64;gmail.com
+              </a>
+            </div>
+          </section>
+        </article>
+      </div>
+      <app-footer></app-footer>
+    </div>
+  </div>
+</div>

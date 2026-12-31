@@ -1,0 +1,39 @@
+{
+  "COOKIES_BADGE": "Legal & Privacy",
+  "COOKIES_TITLE": "Cookie & Storage Policy",
+  "COOKIES_UPDATED": "Last updated: December 31, 2026",
+  "COOKIES_TOC_TITLE": "On this page",
+  "COOKIES_INTRO": "This policy explains how this portfolio website (devyat009.github.io) uses browser storage and why no tracking cookies are used.",
+
+  "COOKIES_S0_TITLE": "Why This Site Does Not Show a Cookie Banner",
+  "COOKIES_S0_P1": "This portfolio is built with a privacy-first approach: it sets zero advertising, marketing, profiling, analytics, or cross-site tracking cookies.",
+  "COOKIES_S0_P2": "Only strictly necessary browser storage is used to remember the theme and language you explicitly choose, so no intrusive consent popup is needed.",
+
+  "COOKIES_S1_TITLE": "1. What Are Cookies and Browser Storage?",
+  "COOKIES_S1_COOKIES": "Small text files sent between a browser and server, commonly used for sessions or tracking. This site does not set HTTP cookies.",
+  "COOKIES_S1_LOCAL": "Key-value storage saved locally in your browser so interface preferences persist across visits.",
+  "COOKIES_S1_SESSION": "Temporary key-value storage scoped to a single browser tab and cleared automatically when the tab closes.",
+
+  "COOKIES_S2_TITLE": "2. What Browser Storage This Portfolio Uses",
+  "COOKIES_S2_INTRO": "Below is the complete list of keys stored by this application:",
+  "COOKIES_TABLE_KEY": "Key",
+  "COOKIES_TABLE_TYPE": "Storage",
+  "COOKIES_TABLE_PURPOSE": "Purpose",
+  "COOKIES_TABLE_DURATION": "Duration",
+  "COOKIES_ROW_THEME": "Remembers your selected Light or Dark theme.",
+  "COOKIES_ROW_LANG": "Remembers your selected language (PT-BR or EN).",
+  "COOKIES_ROW_REDIRECT": "Temporary route path used for GitHub Pages SPA deep-link redirects.",
+  "COOKIES_DUR_PERSISTENT": "Until cleared",
+  "COOKIES_DUR_SESSION": "Single navigation / tab session",
+  "COOKIES_S2_SUBDOMAINS": "However, subdomains or sub-applications under devyat009.github.io may store cookies or local data differently to enable offline-capable functionality for specific features and options available within those applications.",
+  "COOKIES_S2_EXTERNAL": "External links (such as GitHub, LinkedIn, and live project demos) and static Google Fonts stylesheets follow their respective providers' privacy policies.",
+
+  "COOKIES_S3_TITLE": "3. Managing and Clearing Your Preferences",
+  "COOKIES_S3_P1": "You can clear site data anytime via your browser settings or use the button below to reset saved theme and language preferences:",
+  "COOKIES_CLEAR_BTN": "Clear Saved Preferences",
+  "COOKIES_CLEARED_MSG": "Saved preferences cleared.",
+
+  "COOKIES_S4_TITLE": "4. Updates & Contact",
+  "COOKIES_S4_P1": "If this portfolio ever adds optional analytics or new storage keys, this page will be updated accordingly. Questions? Reach out via:",
+  "COOKIES_CONTACT_LINK": "Contact Page"
+}

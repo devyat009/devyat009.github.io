@@ -13,6 +13,7 @@ export class MultiFileTranslateLoader implements TranslateLoader {
     'not-found',
     'redirect',
     'under-maintence',
+    'cookies',
   ];
 
   private readonly cache = new Map<string, Observable<Record<string, any>>>();
