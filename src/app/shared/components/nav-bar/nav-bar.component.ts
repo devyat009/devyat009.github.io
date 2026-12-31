@@ -6,6 +6,7 @@ import { ThemeService } from '../../services/theming.service';
 import { StorageService } from '../../services/storageService.service';
 import { HolidayPreviewMode, HolidayThemeService } from '../../services/holiday-theme.service';
 import { HolidayBannerComponent } from '../holiday-banners/holiday-banner.component';
+import { HolidayLogoOverlayComponent } from '../holiday-logo-overlay/holiday-logo-overlay.component';
 import { SharedTranslationService } from 'src/app/core/translation/shared-translation-service.component';
 import { environment } from 'src/environments/environment';
 
@@ -19,7 +20,8 @@ import { environment } from 'src/environments/environment';
     TranslateModule,
     RouterLink,
     RouterLinkActive,
-    HolidayBannerComponent
+    HolidayBannerComponent,
+    HolidayLogoOverlayComponent
   ],
 })
 export class NavBarComponent {

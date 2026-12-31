@@ -28,15 +28,15 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       <div class="spider-drop">
         <div class="silk-thread"></div>
         <svg class="spider-svg" viewBox="0 0 40 40" fill="currentColor">
-          <!-- Abdomen & head -->
-          <ellipse cx="20" cy="17" rx="5.5" ry="7" />
-          <circle cx="20" cy="25.5" r="3.5" />
+          <!-- Abdomen & head with subtle moonlit rim for dark mode visibility -->
+          <ellipse cx="20" cy="17" rx="5.5" ry="7" stroke="rgba(226, 232, 240, 0.55)" stroke-width="1" />
+          <circle cx="20" cy="25.5" r="3.5" stroke="rgba(226, 232, 240, 0.55)" stroke-width="1" />
           <!-- Legs (4 left, 4 right) -->
-          <path d="M15 15 L6 9 L3 15 M15 18 L5 17 L2 23 M15 21 L6 24 L4 31 M16 24 L10 31 L9 36" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-          <path d="M25 15 L34 9 L37 15 M25 18 L35 17 L38 23 M25 21 L34 24 L36 31 M24 24 L30 31 L31 36" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M15 15 L6 9 L3 15 M15 18 L5 17 L2 23 M15 21 L6 24 L4 31 M16 24 L10 31 L9 36" stroke="#94a3b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M25 15 L34 9 L37 15 M25 18 L35 17 L38 23 M25 21 L34 24 L36 31 M24 24 L30 31 L31 36" stroke="#94a3b8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
           <!-- Glowing eyes -->
-          <circle cx="18.6" cy="26.5" r="0.8" fill="#ff7b00" />
-          <circle cx="21.4" cy="26.5" r="0.8" fill="#ff7b00" />
+          <circle cx="18.6" cy="26.5" r="1" fill="#ff7b00" />
+          <circle cx="21.4" cy="26.5" r="1" fill="#ff7b00" />
         </svg>
       </div>
     </div>
@@ -95,11 +95,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
 
     .spider-svg {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       margin-top: -2px;
-      color: #1e1b2e;
-      filter: drop-shadow(0 2px 6px rgba(255, 123, 0, 0.35));
+      color: #26213a;
+      filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.55));
     }
 
     @keyframes spider-descend {

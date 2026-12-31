@@ -1,14 +1,19 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
+const BULB_COUNT = 28;
+
 @Component({
   selector: 'app-christmas-lights-banner',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="holiday-strip" aria-hidden="true">
+      <svg class="light-wire" viewBox="0 0 2800 20" preserveAspectRatio="none">
+        <path [attr.d]="wirePath" fill="none" stroke="rgba(130, 142, 160, 0.7)" stroke-width="2.5" />
+      </svg>
       <ul class="lightrope">
         @for (bulb of bulbs; track bulb) {
-          <li></li>
+          <li [style.left.%]="((bulb + 0.5) / bulbCount) * 100"></li>
         }
       </ul>
     </div>
@@ -26,52 +31,47 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     .holiday-strip {
       position: relative;
       width: 100%;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       height: 36px;
       pointer-events: none;
     }
 
+    .light-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      display: block;
+    }
+
     .lightrope {
-      display: flex;
-      justify-content: space-around;
-      align-items: flex-start;
+      position: relative;
       list-style: none;
       margin: 0;
-      padding: 0 8px;
+      padding: 0;
       width: 100%;
-      white-space: nowrap;
+      height: 36px;
     }
 
     .lightrope li {
-      position: relative;
+      position: absolute;
+      top: 9px;
+      transform: translateX(-50%);
       width: 10px;
-      height: 18px;
+      height: 17px;
       border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-      margin-top: 6px;
       background: #ff3b5c;
       box-shadow: 0 2px 14px 2px rgba(255, 59, 92, 0.85);
       animation: twinkle-a 1.8s infinite alternate ease-in-out;
     }
 
-    /* Wire arc between bulbs */
-    .lightrope li::before {
-      content: '';
-      position: absolute;
-      top: -6px;
-      left: 50%;
-      width: 48px;
-      height: 10px;
-      border-bottom: 1.5px solid rgba(120, 130, 145, 0.55);
-      border-radius: 50%;
-      transform: translateX(-8%);
-      pointer-events: none;
-    }
-
-    /* Socket cap */
+    /* Socket cap anchored directly onto the wire at y=8 */
     .lightrope li::after {
       content: '';
       position: absolute;
-      top: -3px;
+      top: -4px;
       left: 2px;
       width: 6px;
       height: 5px;
@@ -105,13 +105,13 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
 
     @keyframes twinkle-a {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.92); }
+      0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+      50% { opacity: 0.45; transform: translateX(-50%) scale(0.92); }
     }
 
     @keyframes twinkle-b {
-      0%, 100% { opacity: 0.5; transform: scale(0.94); }
-      50% { opacity: 1; transform: scale(1.04); }
+      0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(0.94); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -123,5 +123,21 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   `],
 })
 export class ChristmasLightsBannerComponent {
-  readonly bulbs = Array.from({ length: 28 }, (_, i) => i);
+  readonly bulbCount = BULB_COUNT;
+  readonly bulbs = Array.from({ length: BULB_COUNT }, (_, i) => i);
+  readonly wirePath = this.buildWirePath(BULB_COUNT);
+
+  private buildWirePath(count: number): string {
+    const seg = 100;
+    const parts: string[] = ['M 0 11 Q 25 7 50 7'];
+    for (let i = 0; i < count - 1; i++) {
+      const startX = 50 + i * seg;
+      const midX = startX + seg / 2;
+      const endX = startX + seg;
+      parts.push(`Q ${midX} 14 ${endX} 7`);
+    }
+    const lastX = 50 + (count - 1) * seg;
+    parts.push(`Q ${lastX + 25} 7 ${count * seg} 11`);
+    return parts.join(' ');
+  }
 }
