@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from "@angular/core";
 
-import { FormsModule } from "@angular/forms";
+import { FormsModule, NgForm } from "@angular/forms";
 import { TranslateModule } from "@ngx-translate/core";
 import { FooterComponent } from "src/app/shared/components/footer/footer.component";
 import { CopyEmailBtnComponent } from "src/app/shared/components/copy-email-btn/copy-email-btn.component";
@@ -15,7 +15,7 @@ import { CopyEmailBtnComponent } from "src/app/shared/components/copy-email-btn/
     TranslateModule,
     FooterComponent,
     CopyEmailBtnComponent
-]
+  ]
 })
 export class ContactComponent {
   formData = {
@@ -27,6 +27,7 @@ export class ContactComponent {
 
   isSubmitting = false;
   submitted = false;
+  validationError = false;
 
   private getServiceLabel(serviceKey: string): string {
     const labels: Record<string, string> = {
@@ -39,7 +40,15 @@ export class ContactComponent {
     return labels[serviceKey] || serviceKey || 'Contato Geral';
   }
 
-  onSubmit() {
+  onSubmit(form: NgForm) {
+    this.submitted = false;
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      this.validationError = true;
+      return;
+    }
+
+    this.validationError = false;
     this.isSubmitting = true;
     setTimeout(() => {
       this.isSubmitting = false;
@@ -47,8 +56,14 @@ export class ContactComponent {
       const serviceName = this.getServiceLabel(this.formData.service);
       const subject = encodeURIComponent(`Contato Portfolio: ${this.formData.name} - ${serviceName}`);
       const body = encodeURIComponent(`Nome: ${this.formData.name}\nE-mail: ${this.formData.email}\nServiço: ${serviceName}\n\nMensagem:\n${this.formData.message}`);
-      
+
       window.location.href = `mailto:stanleyhigor1@gmail.com?subject=${subject}&body=${body}`;
-    }, 400);
+    }, 350);
+  }
+
+  resetForm(form: NgForm) {
+    form.resetForm({ name: '', email: '', service: '', message: '' });
+    this.submitted = false;
+    this.validationError = false;
   }
 }

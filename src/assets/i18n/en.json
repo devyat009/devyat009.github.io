@@ -24,5 +24,6 @@
   "CMD_NAV_COOKIES": "Go to Cookie Policy",
   "CMD_ACTION_THEME": "Toggle Light / Dark Theme",
   "CMD_ACTION_LANG": "Switch Language (PT-BR / EN)",
-  "CMD_ACTION_COPY_EMAIL": "Copy Email Address"
+  "CMD_ACTION_COPY_EMAIL": "Copy Email Address",
+  "SCROLL_TOP": "Back to top"
 }

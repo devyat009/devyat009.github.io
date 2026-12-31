@@ -23,5 +23,11 @@
   "FORM_MESSAGE_LABEL": "Message",
   "FORM_MESSAGE_PLACEHOLDER": "What's your message?",
   "FORM_SUBMIT_BUTTON": "Send Message",
-  "FORM_SUCCESS_MESSAGE": "Thank you! Your message has been sent successfully."
+  "FORM_SENDING": "Opening mail...",
+  "FORM_SUCCESS_MESSAGE": "Thank you! Your message has been prepared.",
+  "FORM_RESET_ACTION": "Send another",
+  "FORM_ERR_NAME": "Please enter your name (at least 2 characters).",
+  "FORM_ERR_EMAIL": "Please enter a valid email address.",
+  "FORM_ERR_MESSAGE": "Please enter a message (at least 10 characters).",
+  "FORM_ERR_SUMMARY": "Please fix the highlighted fields."
 }

@@ -46,7 +46,7 @@
               </p>
 
               <!-- Form -->
-              <form (ngSubmit)="onSubmit()" #contactForm="ngForm" class="space-y-6">
+              <form (ngSubmit)="onSubmit(contactForm)" #contactForm="ngForm" novalidate class="space-y-6">
                 <!-- Name & Email Row -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <!-- Name Field -->
@@ -57,28 +57,38 @@
                     <input
                       type="text"
                       name="name"
+                      #nameCtrl="ngModel"
                       [(ngModel)]="formData.name"
                       required
+                      minlength="2"
                       placeholder="{{ 'FORM_NAME_PLACEHOLDER' | translate }}"
                       class="custom-input"
                       />
-                    </div>
+                    @if (nameCtrl.invalid && (nameCtrl.touched || contactForm.submitted)) {
+                      <span class="text-rose-500 text-xs mt-1.5">{{ 'FORM_ERR_NAME' | translate }}</span>
+                    }
+                  </div>
 
-                    <!-- Email Field -->
-                    <div class="form-group flex flex-col">
-                      <label class="t-fourth text-xs font-semibold uppercase tracking-wider mb-2">
-                        {{ 'FORM_EMAIL_LABEL' | translate }}
-                      </label>
-                      <input
-                        type="email"
-                        name="email"
-                        [(ngModel)]="formData.email"
-                        required
-                        placeholder="{{ 'FORM_EMAIL_PLACEHOLDER' | translate }}"
-                        class="custom-input"
-                        />
-                      </div>
-                    </div>
+                  <!-- Email Field -->
+                  <div class="form-group flex flex-col">
+                    <label class="t-fourth text-xs font-semibold uppercase tracking-wider mb-2">
+                      {{ 'FORM_EMAIL_LABEL' | translate }}
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      #emailCtrl="ngModel"
+                      [(ngModel)]="formData.email"
+                      required
+                      email
+                      placeholder="{{ 'FORM_EMAIL_PLACEHOLDER' | translate }}"
+                      class="custom-input"
+                      />
+                    @if (emailCtrl.invalid && (emailCtrl.touched || contactForm.submitted)) {
+                      <span class="text-rose-500 text-xs mt-1.5">{{ 'FORM_ERR_EMAIL' | translate }}</span>
+                    }
+                  </div>
+                </div>
 
                     <!-- Service Field (Budget field excluded) -->
                     <div class="form-group flex flex-col">
@@ -111,29 +121,44 @@
                       </label>
                       <textarea
                         name="message"
+                        #msgCtrl="ngModel"
                         [(ngModel)]="formData.message"
                         required
+                        minlength="10"
                         rows="4"
                         placeholder="{{ 'FORM_MESSAGE_PLACEHOLDER' | translate }}"
                         class="custom-input resize-none"
                       ></textarea>
+                      @if (msgCtrl.invalid && (msgCtrl.touched || contactForm.submitted)) {
+                        <span class="text-rose-500 text-xs mt-1.5">{{ 'FORM_ERR_MESSAGE' | translate }}</span>
+                      }
                     </div>
 
                     <!-- Submit Button & Feedback -->
                     <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                       <button
                         type="submit"
-                        [disabled]="!contactForm.form.valid || isSubmitting"
+                        [disabled]="isSubmitting"
                         class="px-8 py-3.5 bg-primary text-white font-semibold rounded-sm hover:opacity-90 disabled:opacity-50 transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
                         >
-                        <span>{{ 'FORM_SUBMIT_BUTTON' | translate }}</span>
-                        <span class="material-symbols-outlined text-lg">send</span>
+                        <span>{{ (isSubmitting ? 'FORM_SENDING' : 'FORM_SUBMIT_BUTTON') | translate }}</span>
+                        <span class="material-symbols-outlined text-lg">{{ isSubmitting ? 'hourglass_top' : 'send' }}</span>
                       </button>
 
+                      @if (validationError) {
+                        <div class="text-rose-500 text-sm font-medium flex items-center gap-1.5 animate-fade-in">
+                          <span class="material-symbols-outlined text-base">error</span>
+                          <span>{{ 'FORM_ERR_SUMMARY' | translate }}</span>
+                        </div>
+                      }
+
                       @if (submitted) {
-                        <div class="text-green-500 dark:text-green-400 text-sm font-medium flex items-center gap-1.5 animate-fade-in">
+                        <div class="text-green-500 dark:text-green-400 text-sm font-medium flex items-center gap-2 animate-fade-in">
                           <span class="material-symbols-outlined text-base">check_circle</span>
                           <span>{{ 'FORM_SUCCESS_MESSAGE' | translate }}</span>
+                          <button type="button" (click)="resetForm(contactForm)" class="underline text-xs opacity-80 hover:opacity-100 cursor-pointer">
+                            {{ 'FORM_RESET_ACTION' | translate }}
+                          </button>
                         </div>
                       }
                     </div>

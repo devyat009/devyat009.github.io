@@ -8,6 +8,7 @@ import { AppLoadingComponent } from './shared/components/app-loading/app-loading
 import { ImageModalComponent } from './shared/components/image-modal/image-modal.component';
 import { StarsComponent } from './shared/components/stars/stars.component';
 import { CommandPaletteComponent } from './shared/components/command-palette/command-palette.component';
+import { ScrollToTopComponent } from './shared/components/scroll-to-top/scroll-to-top.component';
 import { SeoService } from './shared/services/seo.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
@@ -23,7 +24,8 @@ import { Subscription } from 'rxjs';
     AppLoadingComponent,
     ImageModalComponent,
     StarsComponent,
-    CommandPaletteComponent
+    CommandPaletteComponent,
+    ScrollToTopComponent
   ],
 })
 export class AppComponent implements OnDestroy {

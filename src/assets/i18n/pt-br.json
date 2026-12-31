@@ -24,5 +24,6 @@
   "CMD_NAV_COOKIES": "Ir para Política de Cookies",
   "CMD_ACTION_THEME": "Alternar Tema Claro / Escuro",
   "CMD_ACTION_LANG": "Trocar Idioma (PT-BR / EN)",
-  "CMD_ACTION_COPY_EMAIL": "Copiar E-mail"
+  "CMD_ACTION_COPY_EMAIL": "Copiar E-mail",
+  "SCROLL_TOP": "Voltar ao topo"
 }
