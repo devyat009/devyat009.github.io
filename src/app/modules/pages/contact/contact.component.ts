@@ -3,7 +3,7 @@ import { Component, ChangeDetectionStrategy } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TranslateModule } from "@ngx-translate/core";
 import { FooterComponent } from "src/app/shared/components/footer/footer.component";
-import { StarsComponent } from "src/app/shared/components/stars/stars.component";
+import { CopyEmailBtnComponent } from "src/app/shared/components/copy-email-btn/copy-email-btn.component";
 
 @Component({
   selector: 'contact-page',
@@ -13,7 +13,8 @@ import { StarsComponent } from "src/app/shared/components/stars/stars.component"
   imports: [
     FormsModule,
     TranslateModule,
-    FooterComponent
+    FooterComponent,
+    CopyEmailBtnComponent
 ]
 })
 export class ContactComponent {

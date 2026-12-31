@@ -5,6 +5,7 @@ import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { ThemeService } from '../../services/theming.service';
 import { StorageService } from '../../services/storageService.service';
 import { HolidayPreviewMode, HolidayThemeService } from '../../services/holiday-theme.service';
+import { CommandPaletteService } from '../../services/command-palette.service';
 import { HolidayBannerComponent } from '../holiday-banners/holiday-banner.component';
 import { HolidayLogoOverlayComponent } from '../holiday-logo-overlay/holiday-logo-overlay.component';
 import { SharedTranslationService } from 'src/app/core/translation/shared-translation-service.component';
@@ -28,6 +29,7 @@ export class NavBarComponent {
   @Output() switchLang = new EventEmitter<string>();
 
   private readonly holidayService = inject(HolidayThemeService);
+  private readonly commandPalette = inject(CommandPaletteService);
 
   readonly isOpenToWork: boolean = Boolean(environment.openToWork);
   readonly isLocalDev: boolean = this.holidayService.isLocalDev;
@@ -74,6 +76,12 @@ export class NavBarComponent {
   selectHolidayPreview(mode: HolidayPreviewMode): void {
     this.holidayService.setPreviewMode(mode);
     this.showHolidayMenu = false;
+  }
+
+  openCommandPalette(): void {
+    this.showMobileMenu = false;
+    this.showHolidayMenu = false;
+    this.commandPalette.open();
   }
 
   @HostListener('document:click', ['$event'])

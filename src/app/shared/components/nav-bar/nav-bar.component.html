@@ -65,6 +65,15 @@
         </span>
       }
 
+      <!-- Quick Command Palette Trigger -->
+      <button type="button"
+        (click)="openCommandPalette()"
+        class="action-btn"
+        [attr.title]="'CMD_PALETTE_TITLE' | translate"
+        [attr.aria-label]="'CMD_PALETTE_TITLE' | translate">
+        <i class="material-symbols-outlined text-xl">search</i>
+      </button>
+
       <!-- Language Switcher (Desktop) -->
       <div class="hidden md:flex items-center">
         <div class="language-switcher" (click)="onSwitchLanguage(currentLang === 'pt-br' ? 'en' : 'pt-br')" role="button" tabindex="0">

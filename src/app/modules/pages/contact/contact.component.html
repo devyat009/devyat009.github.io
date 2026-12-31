@@ -22,11 +22,12 @@
                 <div class="space-y-1 text-base t-primary font-medium">
                   <p class="font-bold">{{ 'CONTACT_NAME' | translate }}</p>
                   <p class="t-fifth text-sm">{{ 'CONTACT_LOCATION' | translate }}</p>
-                  <div class="flex items-center gap-2 t-secondary text-sm mt-3">
+                  <div class="flex flex-wrap items-center gap-2 t-secondary text-sm mt-3">
                     <span class="material-symbols-outlined text-base">mail</span>
                     <a href="mailto:stanleyhigor1@gmail.com" class="hover:underline">
                       {{ 'CONTACT_EMAIL' | translate }}
                     </a>
+                    <app-copy-email-btn></app-copy-email-btn>
                   </div>
                   <div class="flex items-center gap-2 t-secondary text-sm mt-2">
                     <span class="material-symbols-outlined text-base">link</span>
