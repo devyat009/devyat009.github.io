@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-halloween-banner',
@@ -24,8 +24,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <path d="M102 0 Q92 54 64 82 Q38 100 0 104" stroke="currentColor" stroke-width="1"/>
       </svg>
 
-      <!-- Dropping spider on a silk thread -->
-      <div class="spider-drop">
+      <!-- Dropping spider on a silk thread (click to scurry up) -->
+      <div class="spider-drop" [class.spider-scurry]="scurrying()" (click)="scurryUp()">
         <div class="silk-thread"></div>
         <svg class="spider-svg" viewBox="0 0 40 40" fill="currentColor">
           <!-- Abdomen & head with subtle moonlit rim for dark mode visibility -->
@@ -85,6 +85,14 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       align-items: center;
       transform-origin: top center;
       animation: spider-sway 4s ease-in-out infinite;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .spider-drop.spider-scurry .silk-thread {
+      animation: none;
+      height: 8px;
+      transition: height 0.25s ease-out;
     }
 
     .silk-thread {
@@ -133,4 +141,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
   `],
 })
-export class HalloweenBannerComponent {}
+export class HalloweenBannerComponent {
+  readonly scurrying = signal(false);
+
+  scurryUp(): void {
+    this.scurrying.set(true);
+    setTimeout(() => this.scurrying.set(false), 1600);
+  }
+}

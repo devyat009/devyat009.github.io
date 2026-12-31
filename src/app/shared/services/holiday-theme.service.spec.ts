@@ -62,4 +62,12 @@ describe('HolidayThemeService', () => {
     expect(service.resolveHolidayForDate(new Date(2026, 4, 16, 23, 59))).toBe('birthday');
     expect(service.resolveHolidayForDate(new Date(2026, 4, 17, 0, 0))).toBe('none');
   });
+
+  it('should resolve Programmers Day (256th day - Sep 13 2026) for its full week', () => {
+    // 2026 is not a leap year: 256th day is Sunday Sep 13 -> Sun Sep 13 to Sat Sep 19
+    expect(service.resolveHolidayForDate(new Date(2026, 8, 12, 23, 59))).toBe('none');
+    expect(service.resolveHolidayForDate(new Date(2026, 8, 13, 12, 0))).toBe('programmers-day');
+    expect(service.resolveHolidayForDate(new Date(2026, 8, 19, 23, 59))).toBe('programmers-day');
+    expect(service.resolveHolidayForDate(new Date(2026, 8, 20, 0, 0))).toBe('none');
+  });
 });

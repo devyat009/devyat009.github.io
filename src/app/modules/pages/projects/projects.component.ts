@@ -2,7 +2,6 @@ import { AfterViewInit, Component, ChangeDetectionStrategy, DestroyRef, ElementR
 import { RouterLink } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 import { FooterComponent } from "src/app/shared/components/footer/footer.component";
-import { StarsComponent } from "src/app/shared/components/stars/stars.component";
 import { ImageModalService } from "src/app/shared/services/image-modal.service";
 import { environment } from "src/environments/environment";
 
@@ -14,7 +13,6 @@ import { environment } from "src/environments/environment";
   imports: [
     TranslateModule,
     FooterComponent,
-    StarsComponent,
     RouterLink
   ]
 })

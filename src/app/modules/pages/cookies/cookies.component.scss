@@ -1,0 +1,32 @@
+.cookies-card {
+  background: var(--glass-bg, rgba(16, 16, 16, 0.75));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+}
+
+.toc-box {
+  background: var(--dock-bg, rgba(26, 26, 26, 0.6));
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+}
+
+.toc-link {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  color: var(--fifth-color-text);
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    color: var(--secondary-color-text);
+    transform: translateX(4px);
+  }
+}
+
+code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--dock-bg, rgba(26, 26, 26, 0.6));
+  font-size: 0.85em;
+}

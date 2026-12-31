@@ -15,6 +15,7 @@ const GREETINGS: Partial<Record<HolidayId, GreetingConfig>> = {
   easter: { key: 'HOLIDAY_GREETING_EASTER', icon: 'egg', accentClass: 'greeting--easter' },
   birthday: { key: 'HOLIDAY_GREETING_BIRTHDAY', icon: 'cake', accentClass: 'greeting--birthday' },
   'festa-junina': { key: 'HOLIDAY_GREETING_FESTA_JUNINA', icon: 'local_fire_department', accentClass: 'greeting--festa-junina' },
+  'programmers-day': { key: 'HOLIDAY_GREETING_PROGRAMMERS_DAY', icon: 'terminal', accentClass: 'greeting--programmers-day' },
   halloween: { key: 'HOLIDAY_GREETING_HALLOWEEN', icon: 'pest_control', accentClass: 'greeting--halloween' },
 };
 
@@ -44,49 +45,23 @@ const GREETINGS: Partial<Record<HolidayId, GreetingConfig>> = {
       white-space: nowrap;
     }
 
-    .greeting--christmas {
-      color: #fca5a5;
-      border-color: rgba(248, 113, 113, 0.35);
-    }
+    .greeting--christmas { color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); }
+    .greeting--new-year { color: #fde047; border-color: rgba(250, 204, 21, 0.35); }
+    .greeting--carnival { color: #f472b6; border-color: rgba(244, 114, 182, 0.35); }
+    .greeting--easter { color: #f9a8d4; border-color: rgba(249, 168, 212, 0.35); }
+    .greeting--birthday { color: #f472b6; border-color: rgba(244, 114, 182, 0.4); }
+    .greeting--festa-junina { color: #fdba74; border-color: rgba(251, 146, 60, 0.35); }
+    .greeting--programmers-day { color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
+    .greeting--halloween { color: #fb923c; border-color: rgba(168, 85, 247, 0.45); }
 
-    .greeting--new-year {
-      color: #fde047;
-      border-color: rgba(250, 204, 21, 0.35);
-    }
-
-    .greeting--carnival {
-      color: #f472b6;
-      border-color: rgba(244, 114, 182, 0.35);
-    }
-
-    .greeting--easter {
-      color: #f9a8d4;
-      border-color: rgba(249, 168, 212, 0.35);
-    }
-
-    .greeting--birthday {
-      color: #f472b6;
-      border-color: rgba(244, 114, 182, 0.4);
-    }
-
-    .greeting--festa-junina {
-      color: #fdba74;
-      border-color: rgba(251, 146, 60, 0.35);
-    }
-
-    .greeting--halloween {
-      color: #fb923c;
-      border-color: rgba(168, 85, 247, 0.45);
-    }
-
-    :host-context(body.theme-light) .holiday-greeting {
-      background: rgba(255, 255, 255, 0.75);
-    }
+    :host-context(body.theme-light) .holiday-greeting { background: rgba(255, 255, 255, 0.75); }
     :host-context(body.theme-light) .greeting--christmas { color: #b91c1c; }
     :host-context(body.theme-light) .greeting--new-year { color: #b45309; }
     :host-context(body.theme-light) .greeting--carnival { color: #be185d; }
     :host-context(body.theme-light) .greeting--easter { color: #be185d; }
+    :host-context(body.theme-light) .greeting--birthday { color: #be185d; }
     :host-context(body.theme-light) .greeting--festa-junina { color: #c2410c; }
+    :host-context(body.theme-light) .greeting--programmers-day { color: #047857; }
     :host-context(body.theme-light) .greeting--halloween { color: #7e22ce; }
   `],
 })

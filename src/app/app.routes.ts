@@ -18,6 +18,10 @@ export const routes: Routes = [
     loadComponent: () => import('./modules/pages/contact/contact.component').then((c) => c.ContactComponent)
   },
   {
+    path: 'cookies',
+    loadComponent: () => import('./modules/pages/cookies/cookies.component').then((c) => c.CookiesComponent)
+  },
+  {
     path: 'not-found',
     loadComponent: () => import('./modules/pages/not-found/not-found.component').then((c) => c.NotFoundComponent)
   },

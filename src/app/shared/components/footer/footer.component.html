@@ -83,11 +83,14 @@
         </ul>
       </div>
     </div>
-    <div class="mt-10 flex flex-col items-center text-xs">
-      <p class="text-center">
+    <div class="mt-10 flex flex-col items-center gap-2">
+      <p class="text-center text-sm sm:text-base">
         © {{ currentYear }} {{ 'NAME' | translate}}<br>
-        {{"MADE_WITH" | translate}} <span class="text-red-500">♥</span> {{"IN" | translate }} {{"CITY" | translate}},
+        {{"MADE_WITH" | translate}} ❤️ {{"IN" | translate }} {{"CITY" | translate}},
         {{"COUNTRY" | translate}}.
       </p>
+      <a routerLink="/cookies" class="t-fourth text-xs sm:text-sm underline opacity-80 hover:opacity-100 cursor-pointer">
+        {{ 'COOKIES_POLICY' | translate }}
+      </a>
     </div>
   </footer>

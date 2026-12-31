@@ -17,6 +17,7 @@ import { HolidayId, HolidayThemeService } from '../../services/holiday-theme.ser
 import {
   HolidayParticleRenderer,
   ParticleMouseState,
+  PrimaryRgb,
 } from './renderers/holiday-particle-renderer.interface';
 import { ConstellationRenderer } from './renderers/constellation.renderer';
 import { ChristmasSnowRenderer } from './renderers/christmas-snow.renderer';
@@ -26,6 +27,7 @@ import { EasterPetalsRenderer } from './renderers/easter-petals.renderer';
 import { FestaJuninaEmbersRenderer } from './renderers/festa-junina-embers.renderer';
 import { HalloweenBatsRenderer } from './renderers/halloween-bats.renderer';
 import { BirthdayBalloonsRenderer } from './renderers/birthday-balloons.renderer';
+import { ProgrammersDayMatrixRenderer } from './renderers/programmers-day-matrix.renderer';
 
 const RENDERERS: Record<HolidayId, () => HolidayParticleRenderer> = {
   none: () => new ConstellationRenderer(),
@@ -35,6 +37,7 @@ const RENDERERS: Record<HolidayId, () => HolidayParticleRenderer> = {
   easter: () => new EasterPetalsRenderer(),
   birthday: () => new BirthdayBalloonsRenderer(),
   'festa-junina': () => new FestaJuninaEmbersRenderer(),
+  'programmers-day': () => new ProgrammersDayMatrixRenderer(),
   halloween: () => new HalloweenBatsRenderer(),
 };
 
@@ -59,6 +62,10 @@ export class StarsComponent implements OnInit, AfterViewInit, OnDestroy {
   private height = 0;
   private dpr = 1;
   private prefersReducedMotion = false;
+
+  private cachedIsDark = true;
+  private cachedRgb: PrimaryRgb = { r: 89, g: 109, b: 199 };
+  private bodyObserver: MutationObserver | null = null;
 
   private mouse: ParticleMouseState = {
     x: -2000,
@@ -100,6 +107,8 @@ export class StarsComponent implements OnInit, AfterViewInit, OnDestroy {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    this.refreshThemeCache();
+    this.initThemeObserver();
     this.initCanvas();
     this.currentHoliday = this.holidayService.activeHoliday();
     this.activeRenderer = RENDERERS[this.currentHoliday]();
@@ -117,7 +126,30 @@ export class StarsComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
     }
+    this.bodyObserver?.disconnect();
+    this.bodyObserver = null;
     this.removeEvents();
+  }
+
+  private initThemeObserver(): void {
+    if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+    this.bodyObserver = new MutationObserver(() => this.refreshThemeCache());
+    this.bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  private refreshThemeCache(): void {
+    if (typeof document === 'undefined') return;
+    this.cachedIsDark = !document.body.classList.contains('theme-light');
+    const raw = getComputedStyle(document.body).getPropertyValue('--primary-color').trim();
+    if (raw.startsWith('#') && raw.length === 7) {
+      this.cachedRgb = {
+        r: parseInt(raw.substring(1, 3), 16),
+        g: parseInt(raw.substring(3, 5), 16),
+        b: parseInt(raw.substring(5, 7), 16),
+      };
+    } else {
+      this.cachedRgb = { r: 89, g: 109, b: 199 };
+    }
   }
 
   private initCanvas(): void {
@@ -199,19 +231,6 @@ export class StarsComponent implements OnInit, AfterViewInit, OnDestroy {
     if (this.boundOnResize) window.removeEventListener('resize', this.boundOnResize);
   }
 
-  private getPrimaryRgb(): { r: number; g: number; b: number } {
-    if (typeof document === 'undefined') return { r: 89, g: 109, b: 199 };
-    const raw = getComputedStyle(document.body).getPropertyValue('--primary-color').trim();
-    if (raw.startsWith('#') && raw.length === 7) {
-      return {
-        r: parseInt(raw.substring(1, 3), 16),
-        g: parseInt(raw.substring(3, 5), 16),
-        b: parseInt(raw.substring(5, 7), 16),
-      };
-    }
-    return { r: 89, g: 109, b: 199 };
-  }
-
   private animate(): void {
     const loop = () => {
       this.render();
@@ -222,13 +241,6 @@ export class StarsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private render(): void {
     if (!this.ctx || this.width === 0 || this.height === 0) return;
-
-    const isDark =
-      typeof document !== 'undefined'
-        ? !document.body.classList.contains('theme-light')
-        : true;
-
-    const rgb = this.getPrimaryRgb();
 
     this.ctx.clearRect(0, 0, this.width, this.height);
 
@@ -244,8 +256,8 @@ export class StarsComponent implements OnInit, AfterViewInit, OnDestroy {
       ctx: this.ctx,
       width: this.width,
       height: this.height,
-      isDark,
-      rgb,
+      isDark: this.cachedIsDark,
+      rgb: this.cachedRgb,
       mouse: this.mouse,
       prefersReducedMotion: this.prefersReducedMotion,
     });

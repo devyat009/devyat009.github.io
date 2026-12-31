@@ -1,0 +1,39 @@
+{
+  "COOKIES_BADGE": "Legal & Privacidade",
+  "COOKIES_TITLE": "Política de Cookies e Armazenamento",
+  "COOKIES_UPDATED": "Última atualização: 31 de dezembro de 2026",
+  "COOKIES_TOC_TITLE": "Nesta página",
+  "COOKIES_INTRO": "Esta política explica como este portfólio (devyat009.github.io) utiliza o armazenamento do navegador e por que não utiliza cookies de rastreamento.",
+
+  "COOKIES_S0_TITLE": "Por que este site não exibe um banner de cookies",
+  "COOKIES_S0_P1": "Este portfólio foi desenvolvido com foco em privacidade: ele não utiliza cookies de publicidade, marketing, analytics ou rastreamento entre sites.",
+  "COOKIES_S0_P2": "Apenas o armazenamento estritamente necessário do navegador é usado para lembrar o tema e o idioma escolhidos por você, dispensando popups intrusivos de consentimento.",
+
+  "COOKIES_S1_TITLE": "1. O que são Cookies e Armazenamento do Navegador?",
+  "COOKIES_S1_COOKIES": "Pequenos arquivos de texto trocados entre navegador e servidor, geralmente usados para sessões ou rastreamento. Este site não define cookies HTTP.",
+  "COOKIES_S1_LOCAL": "Armazenamento chave-valor salvo localmente no navegador para manter suas preferências de interface entre visitas.",
+  "COOKIES_S1_SESSION": "Armazenamento temporário válido apenas na aba atual e removido automaticamente ao fechá-la.",
+
+  "COOKIES_S2_TITLE": "2. O que este portfólio armazena",
+  "COOKIES_S2_INTRO": "Abaixo está a lista completa das chaves armazenadas por esta aplicação:",
+  "COOKIES_TABLE_KEY": "Chave",
+  "COOKIES_TABLE_TYPE": "Tipo",
+  "COOKIES_TABLE_PURPOSE": "Finalidade",
+  "COOKIES_TABLE_DURATION": "Duração",
+  "COOKIES_ROW_THEME": "Salva sua preferência de Tema Claro ou Tema Escuro.",
+  "COOKIES_ROW_LANG": "Salva seu idioma selecionado (PT-BR ou EN).",
+  "COOKIES_ROW_REDIRECT": "Rota temporária usada pelo redirecionamento de SPA no GitHub Pages.",
+  "COOKIES_DUR_PERSISTENT": "Até ser limpo",
+  "COOKIES_DUR_SESSION": "Navegação única / sessão da aba",
+  "COOKIES_S2_SUBDOMAINS": "Porém, subdomínios ou subaplicações vinculadas a devyat009.github.io podem armazenar cookies ou dados locais de forma diferente para possibilitar um funcionamento mais offline de determinadas opções e recursos presentes nessas aplicações.",
+  "COOKIES_S2_EXTERNAL": "Links externos (como GitHub, LinkedIn e demonstrações de projetos) e folhas de estilo do Google Fonts seguem as políticas de privacidade de seus respectivos provedores.",
+
+  "COOKIES_S3_TITLE": "3. Como gerenciar e limpar suas preferências",
+  "COOKIES_S3_P1": "Você pode limpar os dados do site a qualquer momento pelas configurações do navegador ou usar o botão abaixo para redefinir tema e idioma salvos:",
+  "COOKIES_CLEAR_BTN": "Limpar Preferências Salvas",
+  "COOKIES_CLEARED_MSG": "Preferências limpas com sucesso.",
+
+  "COOKIES_S4_TITLE": "4. Atualizações e Contato",
+  "COOKIES_S4_P1": "Se este portfólio passar a usar novos recursos de armazenamento ou analytics no futuro, esta página será atualizada. Dúvidas? Fale comigo:",
+  "COOKIES_CONTACT_LINK": "Página de Contato"
+}
